@@ -10,7 +10,7 @@
 window.SITE = {
   name: "TDZ Collectibles",
   short: "TDZ TCG",
-  city: "Ontario, Canada",            // e.g. "Mississauga, Ontario"
+  city: "Toronto, Ontario",
   email: "info@tdztcg.com",
   phone: "(289) 946-5537",
   whatsapp: "12899465537",            // WhatsApp number, digits only with country code
