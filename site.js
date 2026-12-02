@@ -1,0 +1,327 @@
+{
+const S = window.SITE || {}, SETS = window.SETS || [], SHIP = window.SHIPPING || [];
+const LANGS = window.LANGS || [['en', 'English']], I18N = window.I18N || {en: {}};
+const nCountries = SHIP.reduce((a, r) => a + r.countries.length, 0);
+const STOCK = (window.STOCK || []).map((p, i) => ({...p, id: i}));
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- language: saved choice, else the visitor's browser/device language, else English ---------- */
+const pickLang = () => {
+  try { const saved = localStorage.getItem('tdz-lang'); if (saved && I18N[saved]) return saved; } catch (_) {}
+  for (const raw of navigator.languages || [navigator.language || 'en']) {
+    const l = raw.toLowerCase();
+    if (l.startsWith('zh')) return /tw|hk|mo|hant/.test(l) ? 'zh-Hant' : 'zh-Hans';
+    const base = l.split('-')[0];
+    if (I18N[base]) return base;
+  }
+  return 'en';
+};
+let lang = pickLang();
+const t = (key, vars = {}) => {
+  let s = (I18N[lang] && I18N[lang][key]) ?? I18N.en[key] ?? key;
+  for (const k in vars) s = s.replaceAll(`{${k}}`, vars[k]);
+  return s;
+};
+const locale = () => ({'zh-Hans': 'zh-CN', 'zh-Hant': 'zh-TW'}[lang] || (lang === 'en' ? 'en-CA' : lang));
+const fmtDate = d => d ? new Date(d + 'T12:00').toLocaleDateString(locale(), {month: 'short', day: 'numeric', year: 'numeric'}) : '';
+
+const ST = {
+  in:   {key:'st.in',   cls:'b-in',   rank:0},
+  low:  {key:'st.low',  cls:'b-low',  rank:1},
+  pre:  {key:'st.pre',  cls:'b-pre',  rank:2},
+  soon: {key:'st.soon', cls:'b-soon', rank:3},
+  out:  {key:'st.out',  cls:'b-out',  rank:4}
+};
+const setRank = p => { const i = SETS.findIndex(s => s.set === p.set); return i < 0 ? 99 : i; };
+const onShelf = p => p.status === 'in' || p.status === 'low';
+const canBuy = p => onShelf(p) || p.status === 'pre';
+/* product shots that aren't wide banners (Delta Reign, One Piece) are shown whole instead of cropped */
+const fit = src => /\/(dr-|op-)/.test(src) ? ' contain' : '';
+
+/* ---------- cart state (saved in this browser) ---------- */
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem('tdz-cart-v2') || '{}'); } catch (_) {}
+for (const id in cart) if (!STOCK[id] || !(cart[id] > 0)) delete cart[id];
+const save = () => { try { localStorage.setItem('tdz-cart-v2', JSON.stringify(cart)); } catch (_) {} };
+const totalQty = () => Object.values(cart).reduce((a, n) => a + n, 0);
+const qtyCtl = (id, n, label = true) => `<div class="qty"><button type="button" data-dec="${id}" aria-label="−">−</button><span class="qmid"><input class="qty-in" type="number" inputmode="numeric" min="0" max="999" value="${n}" data-qty="${id}" aria-label="${esc(t('qtyLabel'))}">${label ? `<small>${esc(t('inCartShort'))}</small>` : ''}</span><button type="button" data-inc="${id}" aria-label="+">+</button></div>`;
+/* suggested order quantity = the moq number in stock.js */
+const suggest = id => { const p = STOCK[id], n = cart[id] || 0; if (!p.moq) return ''; return `<p class="sugg">${esc(t('sugg', {n: p.moq}))}${n === p.moq ? ' ✓' : ` <button type="button" class="use" data-use="${id}">${esc(t('useSugg'))}</button>`}</p>`; };
+const footFor = p => canBuy(p)
+  ? (cart[p.id] ? qtyCtl(p.id, cart[p.id]) : `<button class="btn btn-brand add" type="button" data-inc="${p.id}">${esc(t(p.status === 'pre' ? 'preorder' : 'add'))}</button>`)
+  : `<button class="btn btn-line add" type="button" data-ask="${p.id}">${esc(t('ask'))}</button>`;
+
+/* ---------- static text ---------- */
+const applyStatic = () => {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  document.querySelectorAll('.en-only').forEach(el => { el.hidden = !t('enOnly'); });
+  $('shipLead').innerHTML = t('ship.p1', {n: nCountries});
+  $('qmSubmit').textContent = t(S.formspree ? 'qm.send' : 'qm.mail');
+  $('langCode').textContent = lang.startsWith('zh') ? (lang === 'zh-Hans' ? '简' : '繁') : lang.toUpperCase();
+  $('langMenu').innerHTML = LANGS.map(([code, name]) => `<li role="option" aria-selected="${code === lang}" data-lang="${code}" tabindex="-1">${esc(name)}</li>`).join('');
+  $('updated').textContent = t('stock.updated', {d: fmtDate(S.updated)});
+  $('copy').textContent = `© ${new Date().getFullYear()} ${S.name || 'TDZ Collectibles'}.`;
+  const ids = [S.legalName && `${S.legalName}, registered in Ontario`, S.bn && `Business Number ${S.bn}`, S.bin && `Ontario BIN ${S.bin}`, S.gst && `GST/HST ${S.gst}`];
+  $('idList').innerHTML = [...ids, t('wholesaleOnly')].filter(Boolean).map(b => `<li>${esc(b)}</li>`).join('');
+  $('footId').innerHTML = [S.city, S.email, S.phone, S.bn && `BN ${S.bn}`, S.bin && `Ontario BIN ${S.bin}`, S.gst && `GST/HST ${S.gst}`].filter(Boolean).map(esc).join('<br>');
+};
+
+/* ---------- contact cards ---------- */
+const ICON = {
+  wa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2z" fill="#fff"/><path d="M8.7 7.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.1.4 0 .5.7 1.2 1.7 2.1 2.9 2.8.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.4 0 .5-.1 1.2-.6 1.6-.6.5-1.4.7-2.2.5-2.8-.8-5-3-5.9-5.7-.3-.9-.1-1.8.4-2.4z" fill="#25d366"/></svg>',
+  ig: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="#fff"/></svg>',
+  mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M3.8 7l8.2 6 8.2-6" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>'
+};
+const card = (cls, href, icon, title, detail, action) => `<a class="cc ${cls}" href="${href}" target="_blank" rel="noopener"><span class="ic">${icon}</span><span class="cc-txt"><b>${esc(title)}</b><small>${detail}</small></span><span class="go">${esc(action)}</span></a>`;
+const renderContact = () => {
+  const ch = [];
+  if (S.whatsapp) ch.push(card('cc-wa', `https://wa.me/${esc(S.whatsapp)}`, ICON.wa, 'WhatsApp', esc(S.phone || '+' + S.whatsapp), t('ct.wa')));
+  if (S.instagram) ch.push(card('cc-ig', `https://ig.me/m/${esc(S.instagram)}`, ICON.ig, t('ct.igT'), '@' + esc(S.instagram), t('ct.ig')));
+  if (S.email) ch.push(card('cc-mail', `mailto:${esc(S.email)}`, ICON.mail, t('ct.mailT'), esc(S.email), t('ct.mail')));
+  $('channels').innerHTML = ch.join('');
+  $('channelsMore').innerHTML = [S.phone && `${esc(t('ct.call'))} <a href="tel:+1${esc(S.phone.replace(/\D/g, ''))}">${esc(S.phone)}</a>`, S.city && esc(t('ct.based', {c: S.city}))].filter(Boolean).join('<br>');
+};
+
+/* ---------- facts, product lines, featured product, shipping table ---------- */
+const renderTop = () => {
+  $('facts').innerHTML = [
+    [STOCK.filter(onShelf).length, t('facts.ready')],
+    [SETS.length, t('facts.lines')],
+    [t('facts.packN'), t('facts.pack')],
+    [nCountries, t('facts.countries')]
+  ].map(([n, l]) => `<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('');
+
+  $('sets').innerHTML = SETS.map(s => {
+    const ready = STOCK.filter(p => p.set === s.set && onShelf(p)).length;
+    return `<button class="set" type="button" data-set="${esc(s.set)}">
+      <span class="set-img${fit(s.img)}"><img src="${esc(s.img)}" alt="" width="578" height="325" decoding="async"></span>
+      <span class="set-txt"><b>${esc(s.set)}</b><small>${esc(t(ready === 1 ? 'sets.one' : 'sets.many', {n: ready}))}</small><span class="shop">${esc(t('shopNow'))}</span></span></button>`;
+  }).join('');
+
+  const f = STOCK.find(p => p.deal && onShelf(p)) || STOCK.find(onShelf);
+  $('feature').innerHTML = f ? `<article class="card feat">
+      <div class="art${fit(f.img)}"><img src="${esc(f.img)}" alt="${esc(f.name)}" width="578" height="325" decoding="async"><span class="badge ${ST[f.status].cls}">${esc(t(ST[f.status].key))}</span>${f.deal ? `<span class="badge b-deal">${esc(t('deal'))}</span>` : ''}</div>
+      <div class="card-body">
+        <span class="card-set">${esc(t('feat.label'))}</span>
+        <h3>${esc(f.name)}</h3>
+        <p class="card-note">${esc(f.set)}, ${esc(t('ships'))}</p>
+        <div class="feat-foot"><div class="card-foot" data-foot="${f.id}">${footFor(f)}</div><a class="feat-all" href="#stock">${esc(t('feat.view'))}</a></div>
+      </div></article>` : '';
+
+  $('shipRows').innerHTML = SHIP.map(r => `<tr><td data-l="${esc(t('th.dest'))}">${esc(r.region)}${r.countries.length > 1 ? `<small class="countries">${r.countries.map(esc).join(', ')}</small>` : ''}</td><td data-l="${esc(t('th.svc'))}">${esc(r.service)}</td><td data-l="${esc(t('th.transit'))}">${esc(r.days)}${/\d/.test(r.days) ? ' ' + esc(t('days')) : ''}</td><td data-l="${esc(t('th.duties'))}">${esc(r.duties)}</td></tr>`).join('');
+};
+
+/* ---------- cart drawer ---------- */
+const renderCart = () => {
+  const ids = Object.keys(cart);
+  $('cartCount').textContent = totalQty();
+  $('cartItems').innerHTML = ids.length
+    ? ids.map(id => `<div class="ci"><img src="${esc(STOCK[id].img)}" alt=""><p>${esc(STOCK[id].name)}</p>${qtyCtl(id, cart[id], false)}${suggest(id)}</div>`).join('')
+    : `<p class="muted" style="padding:24px 0">${esc(t('cart.empty'))}</p>`;
+  $('cartSummary').textContent = ids.length ? t(ids.length === 1 ? 'cart.sum1' : 'cart.sum', {p: ids.length, n: totalQty()}) : '';
+  $('toQuote').hidden = !ids.length;
+  $('formCart').hidden = !ids.length;
+  $('formCart').innerHTML = ids.length ? `<b>${esc(t('f.cartInc'))}</b><ul>${ids.map(id => `<li>${cart[id]} × ${esc(STOCK[id].name)}</li>`).join('')}</ul>` : '';
+};
+const setQty = (id, n) => {
+  if (n > 0) cart[id] = Math.min(n, 999); else delete cart[id];
+  save();
+  document.querySelectorAll(`[data-foot="${id}"]`).forEach(el => el.innerHTML = footFor(STOCK[id]));
+  renderCart();
+  const c = $('cartCount'); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump');
+};
+
+/* product photo flies from its card into the cart button */
+const flyToCart = btn => {
+  const img = btn.closest('.card')?.querySelector('img'), target = $('openCart');
+  if (!img || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const a = img.getBoundingClientRect(), b = target.getBoundingClientRect();
+  const ghost = img.cloneNode();
+  ghost.className = 'fly';
+  Object.assign(ghost.style, {left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px'});
+  document.body.appendChild(ghost);
+  setTimeout(() => ghost.remove(), 1000);
+  const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+  ghost.animate([
+    {transform: 'translate(0,0) scale(1)', opacity: 1},
+    {transform: `translate(${dx * .6}px,${dy * .6 - 60}px) scale(.45)`, opacity: .95, offset: .6},
+    {transform: `translate(${dx}px,${dy}px) scale(.08)`, opacity: .3}
+  ], {duration: 650, easing: 'cubic-bezier(.5,0,.3,1)'}).onfinish = () => {
+    ghost.remove();
+    target.animate([{transform: 'scale(1)'}, {transform: 'scale(1.12)'}, {transform: 'scale(1)'}], {duration: 260});
+  };
+};
+
+/* ---------- filters and grid ---------- */
+const state = {set: 'All', status: 'all', fmt: '', q: ''};
+const statusOpts = [['all', 'st.all'], ['shelf', 'st.shelf'], ['pre', 'st.pre'], ['soon', 'st.soon'], ['out', 'st.out']];
+const matchStatus = (p, s) => s === 'all' || (s === 'shelf' ? onShelf(p) : p.status === s);
+const renderChips = () => {
+  $('setChips').innerHTML = ['All', ...SETS.map(s => s.set)].map(g => `<button class="chip" type="button" data-chipset="${esc(g)}" aria-pressed="${state.set === g}">${esc(g === 'All' ? t('allSets') : g)}</button>`).join('');
+  $('statusChips').innerHTML = statusOpts.filter(([k]) => k === 'all' || STOCK.some(p => matchStatus(p, k))).map(([k, l]) => `<button class="chip" type="button" data-status="${k}" aria-pressed="${state.status === k}">${esc(t(l))}</button>`).join('');
+  $('fmt').innerHTML = `<option value="">${esc(t('allFormats'))}</option>` + [...new Set(STOCK.map(p => p.format))].sort().map(f => `<option${f === state.fmt ? ' selected' : ''}>${esc(f)}</option>`).join('');
+};
+const renderGrid = () => {
+  const q = state.q.trim().toLowerCase();
+  const list = STOCK.filter(p => (state.set === 'All' || p.set === state.set) && matchStatus(p, state.status) && (!state.fmt || p.format === state.fmt) && (!q || (p.name + ' ' + p.set + ' ' + p.format).toLowerCase().includes(q)))
+    .sort((a, b) => !!(b.deal && onShelf(b)) - !!(a.deal && onShelf(a)) || setRank(a) - setRank(b) || (ST[a.status].rank > 1) - (ST[b.status].rank > 1) || a.id - b.id);
+  $('grid').innerHTML = list.length ? list.map(p => {
+    const st = ST[p.status], deal = p.deal && onShelf(p);
+    const sub = p.status === 'pre' ? t('afterRelease', {d: fmtDate(p.release)}) : onShelf(p) ? t('ships') : '';
+    return `<article class="card${p.status === 'out' ? ' is-out' : ''}${deal ? ' is-deal' : ''}">
+      <div class="art${fit(p.img)}"><img src="${esc(p.img)}" alt="${esc(p.name)}" width="578" height="325" loading="lazy" decoding="async"><span class="badge ${st.cls}">${esc(t(st.key))}</span>${deal ? `<span class="badge b-deal">${esc(t('deal'))}</span>` : ''}</div>
+      <div class="card-body">
+        <span class="card-set">${esc(p.set)}</span>
+        <h3>${esc(p.name)}</h3>
+        ${p.price ? `<p class="price">CA$${Number(p.price).toFixed(2)}</p>` : ''}
+        ${p.note && lang === 'en' ? `<p class="card-note">${esc(p.note)}</p>` : ''}
+        ${sub ? `<p class="card-note">${esc(sub)}</p>` : ''}
+        <div class="card-foot" data-foot="${p.id}">${footFor(p)}</div>
+      </div></article>`;
+  }).join('') : `<div class="empty"><p>${esc(t('empty'))}</p><button class="btn btn-line" type="button" id="resetF">${esc(t('showAll'))}</button></div>`;
+};
+const render = () => { renderChips(); renderGrid(); };
+const resetFilters = () => { Object.assign(state, {set: 'All', status: 'all', fmt: '', q: ''}); $('q').value = ''; };
+
+const renderAll = () => { applyStatic(); renderContact(); renderTop(); render(); renderCart(); };
+renderAll();
+
+/* ---------- language menu ---------- */
+const openLang = v => { $('langMenu').hidden = !v; $('langBtn').setAttribute('aria-expanded', v); if (v) $('langMenu').querySelector('[aria-selected=true]')?.focus(); };
+const setLang = code => {
+  if (!I18N[code]) return;
+  lang = code;
+  try { localStorage.setItem('tdz-lang', code); } catch (_) {}
+  openLang(false);
+  renderAll();
+};
+$('langMenu').addEventListener('keydown', e => {
+  const items = [...$('langMenu').children], i = items.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+  if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+  if (e.key === 'Enter' && i >= 0) setLang(items[i].dataset.lang);
+});
+
+/* ---------- one click handler for the whole page ---------- */
+const openMenu = v => { $('mobileNav').hidden = !v; $('menuBtn').setAttribute('aria-expanded', v); };
+const openDrawer = v => { $('drawer').hidden = !v; $('scrim').hidden = !v; };
+document.addEventListener('click', e => {
+  if (!e.target.closest('.lang')) openLang(false);
+  const li = e.target.closest('[data-lang]');
+  if (li) { setLang(li.dataset.lang); return; }
+  const t_ = e.target.closest('button,a');
+  if (!t_) return;
+  const d = t_.dataset;
+  if (t_.closest('#mobileNav')) openMenu(false);
+  if (t_.id === 'langBtn') openLang($('langMenu').hidden);
+  else if (t_.id === 'menuBtn') openMenu($('mobileNav').hidden);
+  else if (d.inc) { if (!t_.closest('.drawer')) flyToCart(t_); setQty(+d.inc, (cart[d.inc] || 0) + 1); }
+  else if (d.dec) setQty(+d.dec, (cart[d.dec] || 0) - 1);
+  else if (d.use) setQty(+d.use, STOCK[+d.use].moq);
+  else if (d.chipset) { state.set = d.chipset; render(); }
+  else if (d.set) { resetFilters(); state.set = d.set; render(); $('stock').scrollIntoView(); }
+  else if (d.status) { state.status = d.status; render(); }
+  else if (t_.id === 'resetF') { resetFilters(); render(); }
+  else if (t_.id === 'openCart') openDrawer(true);
+  else if (t_.id === 'closeCart') openDrawer(false);
+  else if (t_.id === 'toQuote') openQuote(true);
+  else if (t_.id === 'closeQm' || t_.id === 'closeQm2') openQuote(false);
+  else if (t_.id === 'backToCart') { openQuote(false); openDrawer(true); }
+  else if (t_.id === 'qmWa') sendQuote('wa');
+  else if (d.ask) { const p = STOCK[+d.ask]; $('fMsg').value = `Please let me know when ${p.name} is back in stock.`; location.hash = 'contact'; $('fStore').focus({preventScroll: true}); }
+});
+$('scrim').addEventListener('click', () => openDrawer(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { openDrawer(false); openQuote(false); openLang(false); openMenu(false); } });
+$('fmt').addEventListener('change', e => { state.fmt = e.target.value; renderGrid(); });
+/* typing a quantity: applied when the field loses focus or Enter is pressed; 0 removes the item */
+document.addEventListener('change', e => {
+  const el = e.target.closest('[data-qty]'); if (!el) return;
+  const n = Math.max(0, Math.min(999, parseInt(el.value, 10) || 0));
+  setQty(+el.dataset.qty, n);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('[data-qty]')) e.target.blur(); });
+document.addEventListener('focusin', e => { if (e.target.matches('[data-qty]')) e.target.select(); });
+let qT; $('q').addEventListener('input', e => { clearTimeout(qT); qT = setTimeout(() => { state.q = e.target.value; renderGrid(); }, 150); });
+
+/* ---------- quote request window (opened from the cart) ---------- */
+const openQuote = v => {
+  if (v) {
+    openDrawer(false);
+    const ids = Object.keys(cart);
+    $('qmItems').innerHTML = `<b>${esc(t(ids.length === 1 ? 'qm.items1' : 'qm.items', {p: ids.length, n: totalQty()}))}</b><ul>${ids.map(id => `<li><span>${esc(STOCK[id].name)}</span><span>× ${cart[id]}</span></li>`).join('')}</ul>`;
+    $('quoteForm').hidden = false; $('qmDone').hidden = true; $('qmStatus').textContent = '';
+    $('qmWa').hidden = !S.whatsapp;
+  }
+  $('quoteModal').hidden = !v;
+  document.body.style.overflow = v ? 'hidden' : '';
+  if (v) $('qStore').focus();
+};
+const checkFields = ids => {
+  let bad = null;
+  ids.forEach(id => { const el = $(id), ok = el.value.trim() && (el.type !== 'email' || /.+@.+\..+/.test(el.value)); el.setAttribute('aria-invalid', !ok); if (!ok && !bad) bad = el; });
+  return bad;
+};
+/* sends a form to Formspree (if set up in stock.js); resolves true when it was delivered */
+const postForm = async data => {
+  const r = await fetch(`https://formspree.io/f/${encodeURIComponent(S.formspree)}`, {
+    method: 'POST', headers: {'Accept': 'application/json', 'Content-Type': 'application/json'}, body: JSON.stringify(data)
+  });
+  return r.ok;
+};
+const busy = (btn, on) => { if (on) { btn.dataset.label = btn.textContent; btn.textContent = t('sending'); } else if (btn.dataset.label) btn.textContent = btn.dataset.label; btn.disabled = on; };
+const orderLines = () => Object.keys(cart).map(id => `${cart[id]} x ${STOCK[id].name}`).join('\n');
+
+const sendQuote = async how => {
+  const bad = checkFields(['qStore', 'qName', 'qEmail', 'qShip']);
+  if (bad) { $('qmStatus').textContent = t('f.err'); bad.focus(); return; }
+  $('qmStatus').textContent = '';
+  const order = orderLines();
+  const text = `Quote request\nShop: ${$('qStore').value}\nName: ${$('qName').value}\nEmail: ${$('qEmail').value}\nShip to: ${$('qShip').value}\nLanguage: ${lang}\n\nItems:\n${order}${$('qMsg').value.trim() ? '\n\nMessage: ' + $('qMsg').value.trim() : ''}`;
+  let done;
+  if (how === 'wa') {
+    window.open(`https://wa.me/${S.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    done = t('qm.doneWa');
+  } else if (S.formspree) {
+    const btn = $('qmSubmit'); busy(btn, true);
+    let ok = false;
+    try { ok = await postForm({_subject: `Quote request: ${$('qStore').value}`, email: $('qEmail').value, store: $('qStore').value, name: $('qName').value, ship_to: $('qShip').value, language: lang, items: order, message: $('qMsg').value}); } catch (_) {}
+    busy(btn, false);
+    if (!ok) { $('qmStatus').textContent = t('f.fail', {e: S.email}); return; }
+    done = t('qm.sent', {e: $('qEmail').value});
+  } else {
+    location.href = `mailto:${S.email}?subject=${encodeURIComponent('Quote request: ' + $('qStore').value)}&body=${encodeURIComponent(text)}`;
+    done = t('qm.doneMail', {e: S.email});
+  }
+  $('quoteForm').hidden = true; $('qmDone').hidden = false;
+  $('qmDoneTitle').textContent = how !== 'wa' && S.formspree ? t('qm.sentTitle') : t('qm.done');
+  $('qmDoneTxt').textContent = done;
+};
+$('quoteForm').addEventListener('submit', e => { e.preventDefault(); sendQuote('mail'); });
+$('quoteModal').addEventListener('click', e => { if (e.target === $('quoteModal')) openQuote(false); });
+
+/* ---------- contact form: opens the buyer's email app with everything filled in ---------- */
+$('contactForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const bad = checkFields(['fStore', 'fName', 'fEmail', 'fShip']);
+  const st = $('formStatus');
+  if (bad) { st.className = 'form-status err'; st.textContent = t('f.err'); bad.focus(); return; }
+  const order = orderLines();
+  if (S.formspree) {
+    const btn = e.target.querySelector('[type=submit]'); busy(btn, true);
+    let ok = false;
+    try { ok = await postForm({_subject: `Website enquiry: ${$('fStore').value}`, email: $('fEmail').value, store: $('fStore').value, name: $('fName').value, ship_to: $('fShip').value, language: lang, message: $('fMsg').value, cart: order}); } catch (_) {}
+    busy(btn, false);
+    st.className = ok ? 'form-status ok' : 'form-status err';
+    st.textContent = ok ? t('f.sent') : t('f.fail', {e: S.email});
+    if (ok) e.target.querySelectorAll('input,textarea').forEach(el => el.value = '');
+    return;
+  }
+  const body = `Store: ${$('fStore').value}\nName: ${$('fName').value}\nEmail: ${$('fEmail').value}\nShip to: ${$('fShip').value}\nLanguage: ${lang}\n\n${$('fMsg').value}${order ? '\n\nOrder:\n' + order : ''}`;
+  location.href = `mailto:${S.email}?subject=${encodeURIComponent('Wholesale order request: ' + $('fStore').value)}&body=${encodeURIComponent(body)}`;
+  st.className = 'form-status';
+  st.textContent = t('f.ok', {e: S.email});
+});
+}
