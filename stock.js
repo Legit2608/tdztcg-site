@@ -55,6 +55,9 @@ window.STOCK = [
   { game:"Pokémon", set:"30th Celebration", format:"Mini Tin",                 name:"30th Celebration Mini Tin",                             status:"in",  qty:200, moq:40, release:"2026-10-02", price:null, img:"img/30th-mini-tin.webp" },
   { game:"Pokémon", set:"30th Celebration", format:"Ultra-Premium Collection", name:"30th Celebration Ultra-Premium Collection, Day & Night set", status:"in", qty:30, moq:5, unit:"sets", note:"Sold as sets only: one Day and one Night per set", release:"2026-11-06", price:null, img:"img/30th-upc.webp" },
   { game:"Pokémon", set:"30th Celebration", format:"Poster Collection",        name:"30th Celebration Poster Collection",                    status:"in",  qty:72,  moq:24, release:"2026-09-16", price:null, img:"img/30th-poster.webp" },
+  { game:"Pokémon", set:"30th Celebration", format:"Costco Bundle",            name:"30th Celebration Costco Bundle (Elite Trainer Box + Booster Bundle)", status:"in", qty:50, moq:6, note:"Costco exclusive 2-pack: one Elite Trainer Box and one Booster Bundle", release:"2026-10-02", price:null, img:"img/30th-costco.webp" },
+  { game:"Pokémon", set:"30th Celebration", format:"Figure Collection",        name:"30th Celebration Figure Collection (Mew)",              status:"in",  qty:50,  moq:6,  release:"2026-11-06", price:null, img:"img/30th-mew.webp" },
+  { game:"Pokémon", set:"30th Celebration", format:"Premium Collection",       name:"30th Celebration Ditto Premium Collection",             status:"in",  qty:50,  moq:6,  release:"2026-11-06", price:null, img:"img/30th-ditto.webp" },
 
   // Prismatic Evolutions
   { game:"Pokémon", set:"Prismatic Evolutions", format:"Super-Premium Collection", name:"Prismatic Evolutions Super-Premium Collection",    status:"in",  qty:200, moq:10, deal:"Special deal", release:"2025-02-07", price:null, img:"img/pe-spc.webp" },

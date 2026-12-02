@@ -37,7 +37,7 @@ const setRank = p => { const i = SETS.findIndex(s => s.set === p.set); return i 
 const onShelf = p => p.status === 'in' || p.status === 'low';
 const canBuy = p => onShelf(p) || p.status === 'pre';
 /* product shots that aren't wide banners (Delta Reign, One Piece) are shown whole instead of cropped */
-const fit = src => /\/(dr-|op-)/.test(src) ? ' contain' : '';
+const fit = src => /\/(dr-|op-|30th-mew)/.test(src) ? ' contain' : '';
 
 /* ---------- cart state (saved in this browser) ---------- */
 let cart = {};
