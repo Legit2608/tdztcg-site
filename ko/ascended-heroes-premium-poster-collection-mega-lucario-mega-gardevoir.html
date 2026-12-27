@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ascended Heroes Premium Poster Collection (Mega Lucario / Mega Gardevoir) 도매 | 포스터 컬렉션 | TDZ TCG</title>
 <meta name="description" content="Ascended Heroes Premium Poster Collection (Mega Lucario / Mega Gardevoir) (포스터 컬렉션) 영문판 도매. 공장 밀봉 정품, 카드숍 및 리셀러 전용. 캐나다에서 DHL Express로 발송하며 영업일 1일 이내에 견적을 드립니다.">
-<link rel="icon" href="/img/logo.png">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="canonical" href="https://tdztcg.com/ko/ascended-heroes-premium-poster-collection-mega-lucario-mega-gardevoir.html">
 <link rel="alternate" hreflang="en" href="https://tdztcg.com/p/ascended-heroes-premium-poster-collection-mega-lucario-mega-gardevoir.html">
 <link rel="alternate" hreflang="ko" href="https://tdztcg.com/ko/ascended-heroes-premium-poster-collection-mega-lucario-mega-gardevoir.html">
@@ -24,15 +26,49 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=38">
+<link rel="stylesheet" href="/site.css?v=39">
 </head>
 <body>
-<header class="top pp-head"><div class="top-in">
-  <a class="logo" href="/ko.html" aria-label="TDZ TCG"><img src="/img/logo.png" alt="" width="44" height="44"><b>TDZ TCG</b></a>
-  <nav class="nav"><a href="/ko.html#stock">재고</a><a href="/ko.html#shipping">배송</a><a href="/ko.html#terms">거래 조건</a></nav>
-  <a class="cart-btn" href="/ko.html#cart" style="text-decoration:none"><span>장바구니</span><span class="count" id="cartCount">0</span></a>
-  <a class="btn btn-brand" href="/ko.html#contact">문의하기</a>
-</div></header>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="/ko.html" aria-label="TDZ TCG home">
+      <img src="/img/logo.svg" alt="" width="42" height="40">
+      <b>TDZ TCG</b>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/ko.html#stock" data-i18n="nav.stock">재고</a>
+      <a href="/ko.html#ordering" data-i18n="nav.order">주문 방법</a>
+      <a href="/ko.html#shipping" data-i18n="nav.ship">배송</a>
+      <a href="/ko.html#terms" data-i18n="nav.terms">거래 조건</a>
+      <a href="/ko.html#about" data-i18n="nav.about">회사 소개</a>
+    </nav>
+    <div class="lang">
+      <button class="lang-btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span id="langCode">EN</span>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <ul class="lang-menu" id="langMenu" role="listbox" aria-label="Language" hidden></ul>
+    </div>
+    <a class="cart-btn" href="/ko.html#cart" aria-label="Open cart">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19.5" r="1.4" fill="currentColor"/><circle cx="17" cy="19.5" r="1.4" fill="currentColor"/></svg>
+      <span class="cl" data-i18n="cart">장바구니</span><span class="count" id="cartCount">0</span>
+    </a>
+    <a class="btn btn-brand top-cta" href="/ko.html#contact" data-i18n="contactUs">문의하기</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Main" hidden>
+    <a href="/ko.html#stock" data-i18n="nav.stock">재고</a>
+    <a href="/ko.html#ordering" data-i18n="nav.order">주문 방법</a>
+    <a href="/ko.html#shipping" data-i18n="nav.ship">배송</a>
+    <a href="/ko.html#terms" data-i18n="nav.terms">거래 조건</a>
+    <a href="/ko.html#about" data-i18n="nav.about">회사 소개</a>
+    <a href="/ko.html#contact" data-i18n="contactUs">문의하기</a>
+    <a class="m-wa" href="https://wa.me/12899465537" target="_blank" rel="noopener"><svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2z" fill="#25d366"/><path d="M8.7 7.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.1.4 0 .5.7 1.2 1.7 2.1 2.9 2.8.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.4 0 .5-.1 1.2-.6 1.6-.6.5-1.4.7-2.2.5-2.8-.8-5-3-5.9-5.7-.3-.9-.1-1.8.4-2.4z" fill="#fff"/></svg>WhatsApp</a>
+  </nav>
+</header>
 <main class="band pp">
   <p class="crumbs"><a href="/ko.html#stock">재고 현황</a> / Ascended Heroes</p>
   <div class="pp-top">
@@ -52,12 +88,12 @@
 </main>
 <footer class="foot band">
   <p class="langs"><a href="/p/ascended-heroes-premium-poster-collection-mega-lucario-mega-gardevoir.html" hreflang="en" lang="en">English</a><a href="/ko/ascended-heroes-premium-poster-collection-mega-lucario-mega-gardevoir.html" hreflang="ko" lang="ko">한국어</a><a href="/zh-hant/ascended-heroes-premium-poster-collection-mega-lucario-mega-gardevoir.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="/zh-hans/ascended-heroes-premium-poster-collection-mega-lucario-mega-gardevoir.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></p>
-  <p class="legal">TDZ Collectibles, info@tdztcg.com, (289) 946-5537. 사업자 전용. TDZ Collectibles 는 독립 유통업체이며 The Pokémon Company, Nintendo, Creatures, GAME FREAK, Bandai, Eiichiro Oda/Shueisha/Toei Animation 과 제휴 관계가 없습니다. 모든 상표는 각 소유자에게 있습니다.</p>
+  <p class="legal">TDZ Collectibles, info@tdztcg.com, (289) 946-5537. 사업자 전용. TDZ Collectibles는 독립 유통업체이며 The Pokémon Company, Nintendo, Creatures, GAME FREAK, Bandai, Eiichiro Oda/Shueisha/Toei Animation과 제휴 관계가 없습니다. 모든 상표는 각 소유자에게 있습니다.</p>
 </footer>
 <script>window.PAGE_LANG='ko';window.PRODUCT_ID=18</script>
-<script src="/i18n.js?v=38"></script>
-<script src="/stock.js?v=38"></script>
-<script src="/product.js?v=38"></script>
-<script src="/zoom.js?v=38"></script>
+<script src="/i18n.js?v=39"></script>
+<script src="/stock.js?v=39"></script>
+<script src="/product.js?v=39"></script>
+<script src="/zoom.js?v=39"></script>
 </body>
 </html>
