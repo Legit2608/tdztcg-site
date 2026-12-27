@@ -22,7 +22,7 @@ let lang = pickLang();
 /* while the cart or quote window is open the page behind it can't scroll or take focus */
 const lock = v => {
   const bar = innerWidth - document.documentElement.clientWidth;
-  document.querySelectorAll('header,main,footer,.wa-fab').forEach(e => { e.inert = v; });
+  document.querySelectorAll('.skip,header,main,footer,.wa-fab').forEach(e => { e.inert = v; });
   document.body.style.overflow = v ? 'hidden' : '';
   document.body.style.paddingRight = v && bar > 0 ? bar + 'px' : '';
 };

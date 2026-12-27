@@ -508,3 +508,8 @@ body:lang(zh-Hans){font-family:Inter,"Inter Alt","PingFang SC","Noto Sans SC","M
 @media(max-width:600px){.theme-btn{display:none}.m-theme{display:flex}}
 .mobile-nav .m-theme{padding:12px 4px;font-weight:700;font-size:17px;font-family:inherit;border-top:0}
 .mobile-nav .m-wa{border-bottom:1px solid var(--line)}
+/* keyboard and screen reader users can jump past the menu */
+.skip{position:fixed;left:12px;top:-80px;z-index:200;padding:10px 16px;border-radius:8px;background:#fff;color:#111;font-weight:600}
+.skip:focus{top:12px}
+main:focus{outline:none}
+.controls select:focus-visible,.filter-row select:focus-visible,.filter-row input:focus-visible,.form input:focus-visible,.form textarea:focus-visible,.modal input:focus-visible,.modal textarea:focus-visible{outline:2px solid var(--link);outline-offset:1px}
