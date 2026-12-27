@@ -10,7 +10,7 @@ try { cart = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (_) {}
 $('cartCount').textContent = Object.keys(cart).length;
 if (p) {
 const shelf = p.status === 'in' || p.status === 'low', can = shelf || p.status === 'order' || p.status === 'pre';
-const home = L === 'en' ? '/' : `/${L.toLowerCase()}.html`;
+const home = L === 'en' ? '/' : `/${L.toLowerCase()}`;
 const when = p.status === 'order' ? t('shipsOrder') : shelf ? t('ships') : '';
 const cls = {in:'b-in', low:'b-low', order:'b-order', pre:'b-pre', soon:'b-soon', out:'b-out'}[p.status];
 const wa = `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(`Hi, I'd like a wholesale quote for: ${p.name}`)}`;
@@ -37,7 +37,7 @@ draw();
 const show = (b, m, v) => { $(m).hidden = !v; $(b).setAttribute('aria-expanded', v); };
 $('langCode').textContent = L.startsWith('zh') ? (L === 'zh-Hans' ? '简' : '繁') : L.toUpperCase();
 $('langMenu').innerHTML = window.LANGS.map(([c, n]) => `<li role="option" aria-selected="${c === L}" data-lang="${c}" tabindex="-1">${esc(n)}</li>`).join('');
-const go = c => { try { localStorage.setItem('tdz-lang', c); } catch (_) {} location.href = document.querySelector(`.langs [hreflang="${c}"]`)?.getAttribute('href') || `/${c.toLowerCase()}.html`; };
+const go = c => { try { localStorage.setItem('tdz-lang', c); } catch (_) {} location.href = document.querySelector(`.langs [hreflang="${c}"]`)?.getAttribute('href') || `/${c.toLowerCase()}`; };
 document.addEventListener('click', e => {
   const li = e.target.closest('[data-lang]'); if (li) return go(li.dataset.lang);
   show('langBtn', 'langMenu', !!e.target.closest('#langBtn') && $('langMenu').hidden);

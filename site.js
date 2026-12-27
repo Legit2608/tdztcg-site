@@ -26,10 +26,10 @@ const lock = v => {
   document.body.style.overflow = v ? 'hidden' : '';
   document.body.style.paddingRight = v && bar > 0 ? bar + 'px' : '';
 };
-const homeUrl = l => l === 'en' ? '/' : `/${l.toLowerCase()}.html`;
+const homeUrl = l => l === 'en' ? '/' : `/${l.toLowerCase()}`;
 /* every product has its own page, made by tdz-tcg-build/build.js; the address comes from the product name */
 const slug = n => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const pageUrl = p => `/${{ko: 'ko', 'zh-Hant': 'zh-hant', 'zh-Hans': 'zh-hans'}[lang] || 'p'}/${slug(p.name)}.html`;
+const pageUrl = p => `/${{ko: 'ko', 'zh-Hant': 'zh-hant', 'zh-Hans': 'zh-hans'}[lang] || 'p'}/${slug(p.name)}`;
 const t = (key, vars = {}) => {
   let s = (I18N[lang] && I18N[lang][key]) ?? I18N.en[key] ?? key;
   for (const k in vars) s = s.replaceAll(`{${k}}`, vars[k]);
@@ -225,7 +225,7 @@ const setLang = code => {
   if (!I18N[code]) return;
   try { localStorage.setItem('tdz-lang', code); } catch (_) {}
   if (code === lang) { openLang(false); return; }
-  location.href = homeUrl(code) + (location.hash === '#cart' ? '' : location.hash);
+  location.href = homeUrl(code) + section;
 };
 $('langMenu').addEventListener('keydown', e => {
   const items = [...$('langMenu').children], i = items.indexOf(document.activeElement);
@@ -243,7 +243,16 @@ const openDrawer = v => {
 };
 /* the legal details are folded; links to them unfold them */
 const unfold = h => { if (h === '#terms' || h === '#privacy') document.querySelector(h + ' details').open = true; };
-unfold(location.hash); addEventListener('hashchange', () => unfold(location.hash));
+unfold(location.hash);
+/* once the page has jumped to a section, take the #name out of the address; the section is kept for the language menu */
+let section = '';
+const tidy = () => {
+  if (!location.href.includes('#')) return;
+  section = location.hash === '#cart' ? '' : location.hash;
+  history.replaceState(history.state, '', location.pathname + location.search);
+};
+addEventListener('hashchange', () => { unfold(location.hash); tidy(); });
+addEventListener('load', () => setTimeout(tidy, 400));
 document.addEventListener('click', e => {
   if (!e.target.closest('.lang')) openLang(false);
   if (!e.target.closest('.top')) openMenu(false);
@@ -254,6 +263,7 @@ document.addEventListener('click', e => {
   const d = t_.dataset;
   if (t_.closest('#mobileNav')) openMenu(false);
   if (t_.hash) unfold(t_.hash);
+  if (t_.getAttribute('href')?.startsWith('#')) setTimeout(tidy);
   /* buttons are redrawn after a change, so put the focus back where it was */
   const box = t_.closest('[data-foot]') ? `[data-foot="${t_.closest('[data-foot]').dataset.foot}"]` : t_.closest('#cartItems') ? '#cartItems' : '';
   if (t_.id === 'langBtn') openLang($('langMenu').hidden);
