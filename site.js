@@ -29,13 +29,17 @@ const fmtDate = d => d ? new Date(d + 'T12:00').toLocaleDateString(locale(), {mo
 const ST = {
   in:   {key:'st.in',   cls:'b-in',   rank:0},
   low:  {key:'st.low',  cls:'b-low',  rank:1},
+  order:{key:'st.order',cls:'b-order',rank:1},
   pre:  {key:'st.pre',  cls:'b-pre',  rank:2},
   soon: {key:'st.soon', cls:'b-soon', rank:3},
   out:  {key:'st.out',  cls:'b-out',  rank:4}
 };
 const setRank = p => { const i = SETS.findIndex(s => s.set === p.set); return i < 0 ? 99 : i; };
 const onShelf = p => p.status === 'in' || p.status === 'low';
-const canBuy = p => onShelf(p) || p.status === 'pre';
+const canBuy = p => onShelf(p) || p.status === 'pre' || p.status === 'order';
+const timing = p => p.status === 'pre' ? t('afterRelease', {d: fmtDate(p.release)}) : p.status === 'order' ? t('shipsOrder') : onShelf(p) ? t('ships') : '';
+const noteFor = p => p.noteKey ? t(p.noteKey) : lang === 'en' ? p.note || '' : '';
+const MAX = 9999;
 /* product shots that aren't wide banners (Delta Reign, One Piece) are shown whole instead of cropped */
 const fit = src => /\/(dr-|op-|30th-mew)/.test(src) ? ' contain' : '';
 
@@ -45,7 +49,7 @@ try { cart = JSON.parse(localStorage.getItem('tdz-cart-v2') || '{}'); } catch (_
 for (const id in cart) if (!STOCK[id] || !(cart[id] > 0)) delete cart[id];
 const save = () => { try { localStorage.setItem('tdz-cart-v2', JSON.stringify(cart)); } catch (_) {} };
 const totalQty = () => Object.values(cart).reduce((a, n) => a + n, 0);
-const qtyCtl = (id, n, label = true) => `<div class="qty"><button type="button" data-dec="${id}" aria-label="−">−</button><span class="qmid"><input class="qty-in" type="number" inputmode="numeric" min="0" max="999" value="${n}" data-qty="${id}" aria-label="${esc(t('qtyLabel'))}">${label ? `<small>${esc(t('inCartShort'))}</small>` : ''}</span><button type="button" data-inc="${id}" aria-label="+">+</button></div>`;
+const qtyCtl = (id, n, label = true) => `<div class="qty"><button type="button" data-dec="${id}" aria-label="−">−</button><span class="qmid"><input class="qty-in" type="number" inputmode="numeric" min="0" max="${MAX}" value="${n}" data-qty="${id}" aria-label="${esc(t('qtyLabel'))}">${label ? `<small>${esc(t('inCartShort'))}</small>` : ''}</span><button type="button" data-inc="${id}" aria-label="+">+</button></div>`;
 /* suggested order quantity = the moq number in stock.js */
 const suggest = id => { const p = STOCK[id], n = cart[id] || 0; if (!p.moq) return ''; return `<p class="sugg">${esc(t('sugg', {n: p.moq}))}${n === p.moq ? ' ✓' : ` <button type="button" class="use" data-use="${id}">${esc(t('useSugg'))}</button>`}</p>`; };
 const footFor = p => canBuy(p)
@@ -101,15 +105,15 @@ const renderTop = () => {
       <span class="set-txt"><b>${esc(s.set)}</b><small>${esc(t(ready === 1 ? 'sets.one' : 'sets.many', {n: ready}))}</small><span class="shop">${esc(t('shopNow'))}</span></span></button>`;
   }).join('');
 
-  const f = STOCK.find(p => p.deal && onShelf(p)) || STOCK.find(onShelf);
-  $('feature').innerHTML = f ? `<article class="card feat">
-      <div class="art${fit(f.img)}"><img src="${esc(f.img)}" alt="${esc(f.name)}" width="578" height="325" decoding="async"><span class="badge ${ST[f.status].cls}">${esc(t(ST[f.status].key))}</span>${f.deal ? `<span class="badge b-deal">${esc(t('deal'))}</span>` : ''}</div>
+  /* the two products marked "feature" in stock.js; the page can be opened straight at them, e.g. #upc */
+  $('feature').innerHTML = STOCK.filter(p => p.feature && canBuy(p)).slice(0, 2).map(p => `<article class="card feat" id="${esc(p.feature)}">
+      <div class="art${fit(p.img)}"><img src="${esc(p.img)}" alt="${esc(p.name)}" width="578" height="325" decoding="async"><span class="badge ${ST[p.status].cls}">${esc(t(ST[p.status].key))}</span></div>
       <div class="card-body">
-        <span class="card-set">${esc(t('feat.label'))}</span>
-        <h3>${esc(f.name)}</h3>
-        <p class="card-note">${esc(f.set)}, ${esc(t('ships'))}</p>
-        <div class="feat-foot"><div class="card-foot" data-foot="${f.id}">${footFor(f)}</div><a class="feat-all" href="#stock">${esc(t('feat.view'))}</a></div>
-      </div></article>` : '';
+        <h2>${esc(p.title || p.name)}</h2>
+        ${noteFor(p) ? `<p class="card-note">${esc(noteFor(p))}</p>` : ''}
+        <p class="card-note">${esc(timing(p))}</p>
+        <div class="card-foot" data-foot="${p.id}">${footFor(p)}</div>
+      </div></article>`).join('');
 
   $('shipRows').innerHTML = SHIP.map(r => `<tr><td data-l="${esc(t('th.dest'))}">${esc(r.region)}${r.countries.length > 1 ? `<small class="countries">${r.countries.map(esc).join(', ')}</small>` : ''}</td><td data-l="${esc(t('th.svc'))}">${esc(r.service)}</td><td data-l="${esc(t('th.transit'))}">${esc(r.days)}${/\d/.test(r.days) ? ' ' + esc(t('days')) : ''}</td><td data-l="${esc(t('th.duties'))}">${esc(r.duties)}</td></tr>`).join('');
 };
@@ -127,7 +131,7 @@ const renderCart = () => {
   $('formCart').innerHTML = ids.length ? `<b>${esc(t('f.cartInc'))}</b><ul>${ids.map(id => `<li>${cart[id]} × ${esc(STOCK[id].name)}</li>`).join('')}</ul>` : '';
 };
 const setQty = (id, n) => {
-  if (n > 0) cart[id] = Math.min(n, 999); else delete cart[id];
+  if (n > 0) cart[id] = Math.min(n, MAX); else delete cart[id];
   save();
   document.querySelectorAll(`[data-foot="${id}"]`).forEach(el => el.innerHTML = footFor(STOCK[id]));
   renderCart();
@@ -157,7 +161,7 @@ const flyToCart = btn => {
 
 /* ---------- filters and grid ---------- */
 const state = {set: 'All', status: 'all', fmt: '', q: ''};
-const statusOpts = [['all', 'st.all'], ['shelf', 'st.shelf'], ['pre', 'st.pre'], ['soon', 'st.soon'], ['out', 'st.out']];
+const statusOpts = [['all', 'st.all'], ['shelf', 'st.shelf'], ['order', 'st.order'], ['pre', 'st.pre'], ['soon', 'st.soon'], ['out', 'st.out']];
 const matchStatus = (p, s) => s === 'all' || (s === 'shelf' ? onShelf(p) : p.status === s);
 const renderChips = () => {
   $('setChips').innerHTML = ['All', ...SETS.map(s => s.set)].map(g => `<button class="chip" type="button" data-chipset="${esc(g)}" aria-pressed="${state.set === g}">${esc(g === 'All' ? t('allSets') : g)}</button>`).join('');
@@ -167,17 +171,17 @@ const renderChips = () => {
 const renderGrid = () => {
   const q = state.q.trim().toLowerCase();
   const list = STOCK.filter(p => (state.set === 'All' || p.set === state.set) && matchStatus(p, state.status) && (!state.fmt || p.format === state.fmt) && (!q || (p.name + ' ' + p.set + ' ' + p.format).toLowerCase().includes(q)))
-    .sort((a, b) => !!(b.deal && onShelf(b)) - !!(a.deal && onShelf(a)) || setRank(a) - setRank(b) || (ST[a.status].rank > 1) - (ST[b.status].rank > 1) || a.id - b.id);
+    .sort((a, b) => !!(b.feature && canBuy(b)) - !!(a.feature && canBuy(a)) || setRank(a) - setRank(b) || (ST[a.status].rank > 1) - (ST[b.status].rank > 1) || a.id - b.id);
   $('grid').innerHTML = list.length ? list.map(p => {
     const st = ST[p.status], deal = p.deal && onShelf(p);
-    const sub = p.status === 'pre' ? t('afterRelease', {d: fmtDate(p.release)}) : onShelf(p) ? t('ships') : '';
+    const sub = timing(p), note = noteFor(p);
     return `<article class="card${p.status === 'out' ? ' is-out' : ''}${deal ? ' is-deal' : ''}">
       <div class="art${fit(p.img)}"><img src="${esc(p.img)}" alt="${esc(p.name)}" width="578" height="325" loading="lazy" decoding="async"><span class="badge ${st.cls}">${esc(t(st.key))}</span>${deal ? `<span class="badge b-deal">${esc(t('deal'))}</span>` : ''}</div>
       <div class="card-body">
         <span class="card-set">${esc(p.set)}</span>
         <h3>${esc(p.name)}</h3>
         ${p.price ? `<p class="price">CA$${Number(p.price).toFixed(2)}</p>` : ''}
-        ${p.note && lang === 'en' ? `<p class="card-note">${esc(p.note)}</p>` : ''}
+        ${note ? `<p class="card-note">${esc(note)}</p>` : ''}
         ${sub ? `<p class="card-note">${esc(sub)}</p>` : ''}
         <div class="card-foot" data-foot="${p.id}">${footFor(p)}</div>
       </div></article>`;
@@ -188,6 +192,8 @@ const resetFilters = () => { Object.assign(state, {set: 'All', status: 'all', fm
 
 const renderAll = () => { applyStatic(); renderContact(); renderTop(); render(); renderCart(); };
 renderAll();
+/* featured products are drawn after the page loads, so go to their link now */
+if (/^#[\w-]+$/.test(location.hash)) document.querySelector(`#feature ${location.hash}`)?.scrollIntoView();
 
 /* ---------- language menu ---------- */
 const openLang = v => { $('langMenu').hidden = !v; $('langBtn').setAttribute('aria-expanded', v); if (v) $('langMenu').querySelector('[aria-selected=true]')?.focus(); };
@@ -239,7 +245,7 @@ $('fmt').addEventListener('change', e => { state.fmt = e.target.value; renderGri
 /* typing a quantity: applied when the field loses focus or Enter is pressed; 0 removes the item */
 document.addEventListener('change', e => {
   const el = e.target.closest('[data-qty]'); if (!el) return;
-  const n = Math.max(0, Math.min(999, parseInt(el.value, 10) || 0));
+  const n = Math.max(0, Math.min(MAX, parseInt(el.value, 10) || 0));
   setQty(+el.dataset.qty, n);
 });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('[data-qty]')) e.target.blur(); });

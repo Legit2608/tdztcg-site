@@ -3,7 +3,7 @@
    1. SITE: your business details (shown in header, contact, footer)
    2. SETS: the product lines shown at the top of the page, in order
    3. STOCK: one line per product. Filters, ticker, counts, MOQ
-      table, the special-deal banner and the quote list are all
+      table, the featured products and the quote list are all
       built from this list.
    ========================================================= */
 
@@ -20,29 +20,33 @@ window.SITE = {
   bn: "",                             // CRA Business Number (keep blank; it is already part of the GST/HST number)
   bin: "",                            // Ontario BIN (keep blank; it lets anyone look up the registrant's name and address)
   legalName: "TDZ Collectibles",      // registered business name
-  updated: "2026-12-01"               // date your stock list was last updated
+  updated: "2026-12-26"               // date your stock list was last updated
 };
 
 /* Product lines. img = the picture used for that line at the top of the page. */
 window.SETS = [   // order = most in demand first; the stock list follows this order
-  { set:"One Piece",                game:"One Piece", img:"img/op-heroines-gift.webp" },
   { set:"30th Celebration",         game:"Pokémon",   img:"img/30th-etb.webp" },
-  { set:"Prismatic Evolutions",     game:"Pokémon",   img:"img/pe-spc.webp" },
   { set:"Ascended Heroes",          game:"Pokémon",   img:"img/ah-etb.webp" },
+  { set:"One Piece",                game:"One Piece", img:"img/op-heroines-gift.webp" },
+  { set:"Prismatic Evolutions",     game:"Pokémon",   img:"img/pe-etb.webp" },
   { set:"Black Bolt & White Flare", game:"Pokémon",   img:"img/bbwf-heavy-hitters.webp" },
   { set:"Delta Reign",              game:"Pokémon",   img:"img/dr-etb.webp" }
 ];
 
 /* status: "in"   = in stock
            "low"  = in stock, running low
+           "order"= available to order; ship date is confirmed on the quote
            "pre"  = preorder (set a release date)
            "soon" = restock soon
            "out"  = sold out
    qty:    how many you have available
    moq:    suggested order quantity (shown in the cart as "Suggested qty")
    unit:   what qty and moq count ("units" if left out, e.g. "sets")
-   deal:   text for a special-deal badge; the first deal is also shown
-           in the banner at the top of the page. Leave out for none.
+   feature: puts the product in the big spots at the top of the page (first two
+           are shown). The text is also its link, e.g. "upc" = tdztcg.com/#upc
+   title:  shorter name used in the top spot (optional)
+   noteKey: a note translated in i18n.js (optional)
+   deal:   text for a special-deal badge. Leave out for none.
    note:   short extra line on the card (optional)
    price:  wholesale price per unit in CAD, or null to show "Request quote"
    img:    product photo in the img folder                                   */
@@ -53,14 +57,14 @@ window.STOCK = [
   { game:"Pokémon", set:"30th Celebration", format:"Pokémon Center ETB",       name:"30th Celebration Pokémon Center Elite Trainer Box",     status:"low", qty:20,  moq:4,  release:"2026-09-16", price:null, img:"img/30th-pc-etb.webp" },
   { game:"Pokémon", set:"30th Celebration", format:"Booster Bundle",           name:"30th Celebration Booster Bundle",                       status:"in",  qty:200, moq:20, release:"2026-10-02", price:null, img:"img/30th-bundle.webp" },
   { game:"Pokémon", set:"30th Celebration", format:"Mini Tin",                 name:"30th Celebration Mini Tin",                             status:"in",  qty:200, moq:40, release:"2026-10-02", price:null, img:"img/30th-mini-tin.webp" },
-  { game:"Pokémon", set:"30th Celebration", format:"Ultra-Premium Collection", name:"30th Celebration Ultra-Premium Collection, Day & Night set", status:"in", qty:30, moq:5, unit:"sets", note:"Sold as sets only: one Day and one Night per set", release:"2026-11-06", price:null, img:"img/30th-upc.webp" },
+  { game:"Pokémon", set:"30th Celebration", format:"Ultra-Premium Collection", name:"30th Celebration Ultra-Premium Collection, Day & Night set", status:"order", qty:30, moq:5, unit:"sets", feature:"upc", title:"30th Celebration UPC, Day & Night set", noteKey:"note.upc", release:"2026-11-06", price:null, img:"img/30th-upc.webp" },
   { game:"Pokémon", set:"30th Celebration", format:"Poster Collection",        name:"30th Celebration Poster Collection",                    status:"in",  qty:72,  moq:24, release:"2026-09-16", price:null, img:"img/30th-poster.webp" },
   { game:"Pokémon", set:"30th Celebration", format:"Costco Bundle",            name:"30th Celebration Costco Bundle (Elite Trainer Box + Booster Bundle)", status:"in", qty:50, moq:6, note:"Costco exclusive 2-pack: one Elite Trainer Box and one Booster Bundle", release:"2026-10-02", price:null, img:"img/30th-costco.webp" },
   { game:"Pokémon", set:"30th Celebration", format:"Figure Collection",        name:"30th Celebration Figure Collection (Mew)",              status:"in",  qty:50,  moq:6,  release:"2026-11-06", price:null, img:"img/30th-mew.webp" },
   { game:"Pokémon", set:"30th Celebration", format:"Premium Collection",       name:"30th Celebration Ditto Premium Collection",             status:"in",  qty:50,  moq:6,  release:"2026-11-06", price:null, img:"img/30th-ditto.webp" },
 
   // Prismatic Evolutions
-  { game:"Pokémon", set:"Prismatic Evolutions", format:"Super-Premium Collection", name:"Prismatic Evolutions Super-Premium Collection",    status:"in",  qty:200, moq:10, deal:"Special deal", release:"2025-02-07", price:null, img:"img/pe-spc.webp" },
+  { game:"Pokémon", set:"Prismatic Evolutions", format:"Super-Premium Collection", name:"Prismatic Evolutions Super-Premium Collection",    status:"in",  qty:200, moq:10, release:"2025-02-07", price:null, img:"img/pe-spc.webp" },
   { game:"Pokémon", set:"Prismatic Evolutions", format:"Elite Trainer Box",        name:"Prismatic Evolutions Elite Trainer Box",           status:"low", qty:30,  moq:10, release:"2025-01-17", price:null, img:"img/pe-etb.webp" },
   { game:"Pokémon", set:"Prismatic Evolutions", format:"Pokémon Center ETB",       name:"Prismatic Evolutions Pokémon Center Elite Trainer Box", status:"soon", qty:0, moq:4, release:"2025-01-17", price:null, img:"img/pe-pc-etb.webp" },
   { game:"Pokémon", set:"Prismatic Evolutions", format:"Booster Bundle",           name:"Prismatic Evolutions Booster Bundle",              status:"in",  qty:200, moq:40, release:"2025-01-24", price:null, img:"img/pe-bundle.webp" },
@@ -84,33 +88,36 @@ window.STOCK = [
   { game:"Pokémon", set:"Black Bolt & White Flare", format:"Premium Collection", name:"Unova Heavy Hitters Premium Collection",  status:"in", qty:30, moq:2, release:"2025-11-20", price:null, img:"img/bbwf-heavy-hitters.webp" },
 
   // One Piece Heroines
-  { game:"One Piece", set:"One Piece", format:"Gift Collection", name:"Heroines Gift Collection", status:"in", qty:96, moq:6, release:"2026-11-20", price:null, img:"img/op-heroines-gift.webp" }
+  { game:"One Piece", set:"One Piece", format:"Gift Collection", name:"Heroines Gift Collection", status:"in", qty:96, moq:6, release:"2026-11-20", price:null, img:"img/op-heroines-gift.webp" },
+
+  // New lines go at the end of this list: buyers' saved carts remember products by their position
+  { game:"Pokémon", set:"Ascended Heroes", format:"Booster Packs", name:"Ascended Heroes Booster Packs (loose, sealed)", status:"order", qty:1000, moq:100, unit:"packs", feature:"ah-packs", title:"Ascended Heroes booster packs", noteKey:"note.ahpack", release:"2026-01-30", price:null, img:"img/ah-pack.webp?v=2" }
 ];
 
 /* Shipping table on the site: one row per region we ship to.
    Only countries where a wholesale parcel clears customs without special permits,
    very high duties or long holds are listed. Add or remove countries here;
    the country count on the site updates by itself.
-   service = the UPS service we normally use, days = typical business days after dispatch. */
+   service = the service we normally use, days = typical business days after dispatch. */
 window.SHIPPING = [
   { region:"Canada", countries:["Canada"],
-    service:"UPS Standard (Express Saver if urgent)", days:"1–6", duties:"No import charges. GST/HST is on our invoice. 1–2 days within Ontario and Quebec." },
+    service:"DHL Express", days:"2–3", duties:"No import charges. GST/HST is on our invoice." },
   { region:"United States", countries:["United States","Puerto Rico"],
-    service:"UPS Standard (Worldwide Expedited if urgent)", days:"2–5", duties:"Duties and UPS brokerage paid by buyer on delivery." },
+    service:"DHL Express", days:"2–3", duties:"Duties and DHL brokerage paid by buyer on delivery." },
   { region:"Mexico", countries:["Mexico"],
-    service:"UPS Worldwide Express Saver", days:"2–4", duties:"IVA, duties and UPS brokerage paid by buyer." },
+    service:"DHL Express", days:"2–3", duties:"IVA, duties and DHL brokerage paid by buyer." },
   { region:"United Kingdom", countries:["United Kingdom"],
-    service:"UPS Worldwide Express Saver", days:"2–4", duties:"UK import VAT and UPS fee paid by buyer." },
+    service:"DHL Express", days:"2–3", duties:"UK import VAT and DHL fee paid by buyer." },
   { region:"European Union", countries:["Austria","Belgium","Bulgaria","Croatia","Cyprus","Czechia","Denmark","Estonia","Finland","France","Germany","Greece","Hungary","Ireland","Italy","Latvia","Lithuania","Luxembourg","Malta","Netherlands","Poland","Portugal","Romania","Slovakia","Slovenia","Spain","Sweden"],
-    service:"UPS Worldwide Express Saver", days:"2–5", duties:"Local import VAT and UPS fee paid by buyer." },
+    service:"DHL Express", days:"2–3", duties:"Local import VAT and DHL fee paid by buyer." },
   { region:"Rest of Europe", countries:["Norway","Switzerland","Iceland"],
-    service:"UPS Worldwide Express Saver", days:"2–5", duties:"Local VAT, any duty and UPS fee paid by buyer." },
+    service:"DHL Express", days:"2–3", duties:"Local VAT, any duty and DHL fee paid by buyer." },
   { region:"East Asia", countries:["Japan","South Korea","Hong Kong","Macau","Taiwan"],
-    service:"UPS Worldwide Express Saver", days:"2–4", duties:"Local consumption tax and UPS fee paid by buyer. Hong Kong and Macau have no import tax." },
+    service:"DHL Express", days:"2–3", duties:"Local consumption tax and DHL fee paid by buyer. Hong Kong and Macau have no import tax." },
   { region:"Southeast Asia", countries:["Singapore","Malaysia","Thailand"],
-    service:"UPS Worldwide Express Saver", days:"2–5", duties:"Local GST or VAT and UPS fee paid by buyer." },
+    service:"DHL Express", days:"2–3", duties:"Local GST or VAT and DHL fee paid by buyer." },
   { region:"Australia and New Zealand", countries:["Australia","New Zealand"],
-    service:"UPS Worldwide Express Saver", days:"3–5", duties:"GST and UPS fee paid by buyer." },
+    service:"DHL Express", days:"2–3", duties:"GST and DHL fee paid by buyer." },
   { region:"Middle East", countries:["United Arab Emirates","Saudi Arabia","Qatar","Kuwait","Bahrain","Israel"],
-    service:"UPS Worldwide Express Saver", days:"3–5", duties:"Local VAT, duty and UPS fee paid by buyer." }
+    service:"DHL Express", days:"2–3", duties:"Local VAT, duty and DHL fee paid by buyer." }
 ];
