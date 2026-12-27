@@ -15,6 +15,7 @@ window.SITE = {
   phone: "(289) 946-5537",
   whatsapp: "12899465537",            // WhatsApp number, digits only with country code
   formspree: "",                      // Formspree form ID (the part after formspree.io/f/). Leave "" and forms open the buyer's email app instead
+  kakao: "tdztcg",                    // KakaoTalk ID; the card copies it, since KakaoTalk has no link for personal IDs
   instagram: "tdzcollectibles",       // handle without @; the card opens a DM directly (ig.me/m/...)
   gst: "78072 0645 RT0001",           // GST/HST number (effective Oct 13, 2026)
   bn: "",                             // CRA Business Number (keep blank; it is already part of the GST/HST number)

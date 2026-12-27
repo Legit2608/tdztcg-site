@@ -88,6 +88,7 @@ const applyStatic = () => {
 const ICON = {
   wa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2z" fill="#fff"/><path d="M8.7 7.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.1.4 0 .5.7 1.2 1.7 2.1 2.9 2.8.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.4 0 .5-.1 1.2-.6 1.6-.6.5-1.4.7-2.2.5-2.8-.8-5-3-5.9-5.7-.3-.9-.1-1.8.4-2.4z" fill="#25d366"/></svg>',
   ig: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="#fff"/></svg>',
+  kk: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4C6.8 4 2.6 7.3 2.6 11.4c0 2.7 1.8 5 4.5 6.3l-.9 3.3c-.1.3.2.5.5.3l3.9-2.6c.5.1.9.1 1.4.1 5.2 0 9.4-3.3 9.4-7.4S17.2 4 12 4z" fill="#191919"/></svg>',
   mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M3.8 7l8.2 6 8.2-6" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>'
 };
 const card = (cls, href, icon, title, detail, action) => `<a class="cc ${cls}" href="${href}" target="_blank" rel="noopener"><span class="ic">${icon}</span><span class="cc-txt"><b>${esc(title)}</b><small>${detail}</small></span><span class="go">${esc(action)}</span></a>`;
@@ -95,8 +96,16 @@ const renderContact = () => {
   const ch = [];
   if (S.whatsapp) ch.push(card('cc-wa', `https://wa.me/${esc(S.whatsapp)}`, ICON.wa, 'WhatsApp', esc(S.phone || '+' + S.whatsapp), t('ct.wa')));
   if (S.instagram) ch.push(card('cc-ig', `https://ig.me/m/${esc(S.instagram)}`, ICON.ig, t('ct.igT'), '@' + esc(S.instagram), t('ct.ig')));
+  /* first for Korean visitors, after Instagram for everyone else */
+  if (S.kakao) ch.splice(lang === 'ko' ? 0 : ch.length, 0, `<button class="cc cc-kk" type="button" id="kakao"><span class="ic">${ICON.kk}</span><span class="cc-txt"><b>${esc(t('ct.kkT'))}</b><small role="status">ID: ${esc(S.kakao)}</small></span><span class="go">${esc(t('ct.kk'))}</span></button>`);
   if (S.email) ch.push(card('cc-mail', `mailto:${esc(S.email)}`, ICON.mail, t('ct.mailT'), esc(S.email), t('ct.mail')));
   $('channels').innerHTML = ch.join('');
+  if (S.kakao) $('kakao').onclick = async e => {
+    const small = e.currentTarget.querySelector('small');
+    try { await navigator.clipboard.writeText(S.kakao); } catch { getSelection().selectAllChildren(small); return; }
+    small.textContent = t('ct.kkOk', {id: S.kakao});
+    clearTimeout(small.timer); small.timer = setTimeout(() => { small.textContent = `ID: ${S.kakao}`; }, 5000);
+  };
   $('channelsMore').innerHTML = [S.phone && `${esc(t('ct.call'))} <a href="tel:+1${esc(S.phone.replace(/\D/g, ''))}">${esc(S.phone)}</a>`, S.city && esc(t('ct.based', {c: S.city}))].filter(Boolean).join('<br>');
 };
 
