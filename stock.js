@@ -100,26 +100,27 @@ window.STOCK = [
    Only countries where a wholesale parcel clears customs without special permits,
    very high duties or long holds are listed. Add or remove countries here;
    the country count on the site updates by itself.
-   service = the service we normally use, days = typical business days after dispatch. */
+   service = the service we normally use, days = typical business days after dispatch.
+   key and duty = the region name and the duties text, both in i18n.js in every language. */
 window.SHIPPING = [
-  { region:"Canada", countries:["Canada"],
-    service:"DHL Express", days:"2–3", duties:"No import charges. GST/HST is on our invoice." },
-  { region:"United States", countries:["United States","Puerto Rico"],
-    service:"DHL Express", days:"2–3", duties:"Duties and DHL brokerage paid by buyer on delivery." },
-  { region:"Mexico", countries:["Mexico"],
-    service:"DHL Express", days:"2–3", duties:"IVA, duties and DHL brokerage paid by buyer." },
-  { region:"United Kingdom", countries:["United Kingdom"],
-    service:"DHL Express", days:"2–3", duties:"UK import VAT and DHL fee paid by buyer." },
-  { region:"European Union", countries:["Austria","Belgium","Bulgaria","Croatia","Cyprus","Czechia","Denmark","Estonia","Finland","France","Germany","Greece","Hungary","Ireland","Italy","Latvia","Lithuania","Luxembourg","Malta","Netherlands","Poland","Portugal","Romania","Slovakia","Slovenia","Spain","Sweden"],
-    service:"DHL Express", days:"2–3", duties:"Local import VAT and DHL fee paid by buyer." },
-  { region:"Rest of Europe", countries:["Norway","Switzerland","Iceland"],
-    service:"DHL Express", days:"2–3", duties:"Local VAT, any duty and DHL fee paid by buyer." },
-  { region:"East Asia", countries:["Japan","South Korea","Hong Kong","Macau","Taiwan"],
-    service:"DHL Express", days:"2–3", duties:"Local consumption tax and DHL fee paid by buyer. Hong Kong and Macau have no import tax." },
-  { region:"Southeast Asia", countries:["Singapore","Malaysia","Thailand"],
-    service:"DHL Express", days:"2–3", duties:"Local GST or VAT and DHL fee paid by buyer." },
-  { region:"Australia and New Zealand", countries:["Australia","New Zealand"],
-    service:"DHL Express", days:"2–3", duties:"GST and DHL fee paid by buyer." },
-  { region:"Middle East", countries:["United Arab Emirates","Saudi Arabia","Qatar","Kuwait","Bahrain","Israel"],
-    service:"DHL Express", days:"2–3", duties:"Local VAT, duty and DHL fee paid by buyer." }
+  { region:"Canada", duty:"d.ca", countries:["Canada"],
+    service:"DHL Express", days:"2–3" },
+  { region:"United States", duty:"d.duty", countries:["United States","Puerto Rico"],
+    service:"DHL Express", days:"2–3" },
+  { region:"Mexico", duty:"d.vat", countries:["Mexico"],
+    service:"DHL Express", days:"2–3" },
+  { region:"United Kingdom", duty:"d.vat", countries:["United Kingdom"],
+    service:"DHL Express", days:"2–3" },
+  { region:"European Union", key:"rg.eu", duty:"d.vat", countries:["Austria","Belgium","Bulgaria","Croatia","Cyprus","Czechia","Denmark","Estonia","Finland","France","Germany","Greece","Hungary","Ireland","Italy","Latvia","Lithuania","Luxembourg","Malta","Netherlands","Poland","Portugal","Romania","Slovakia","Slovenia","Spain","Sweden"],
+    service:"DHL Express", days:"2–3" },
+  { region:"Rest of Europe", key:"rg.eur", duty:"d.vat", countries:["Norway","Switzerland","Iceland"],
+    service:"DHL Express", days:"2–3" },
+  { region:"East Asia", key:"rg.ea", duty:"d.asia", countries:["Japan","South Korea","Hong Kong","Macau","Taiwan"],
+    service:"DHL Express", days:"2–3" },
+  { region:"Southeast Asia", key:"rg.sea", duty:"d.vat", countries:["Singapore","Malaysia","Thailand"],
+    service:"DHL Express", days:"2–3" },
+  { region:"Australia and New Zealand", key:"rg.anz", duty:"d.vat", countries:["Australia","New Zealand"],
+    service:"DHL Express", days:"2–3" },
+  { region:"Middle East", key:"rg.me", duty:"d.vat", countries:["United Arab Emirates","Saudi Arabia","Qatar","Kuwait","Bahrain","Israel"],
+    service:"DHL Express", days:"2–3" }
 ];

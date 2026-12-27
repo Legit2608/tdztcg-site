@@ -11,7 +11,7 @@ if (btns.length && window.HTMLDialogElement) {
   const show = n => {
     i = (n + btns.length) % btns.length;
     const im = btns[i].querySelector('img'), cap = btns[i].parentNode.querySelector('figcaption').textContent;
-    box.querySelector('img').src = im.currentSrc || im.src; box.querySelector('img').alt = cap; box.querySelector('p').textContent = cap;
+    box.querySelector('img').src = im.src; box.querySelector('img').alt = cap; box.querySelector('p').textContent = cap;
   };
   btns.forEach((b, n) => {
     b.querySelector('img').alt = b.parentNode.querySelector('figcaption').textContent;
