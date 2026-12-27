@@ -14,14 +14,14 @@ window.SITE = {
   email: "info@tdztcg.com",
   phone: "(289) 946-5537",
   whatsapp: "12899465537",            // WhatsApp number, digits only with country code
-  formspree: "",                      // Formspree form ID (the part after formspree.io/f/). Leave "" and forms open the buyer's email app instead
+  formspree: "mkjbkdgy",                      // Formspree form ID (the part after formspree.io/f/). Leave "" and forms open the buyer's email app instead
   kakao: "tdztcg",                    // KakaoTalk ID; the card copies it, since KakaoTalk has no link for personal IDs
   instagram: "tdzcollectibles",       // handle without @; the card opens a DM directly (ig.me/m/...)
   gst: "78072 0645 RT0001",           // GST/HST number (effective Oct 13, 2026)
   bn: "",                             // CRA Business Number (keep blank; it is already part of the GST/HST number)
   bin: "",                            // Ontario BIN (keep blank; it lets anyone look up the registrant's name and address)
   legalName: "TDZ Collectibles",      // registered business name
-  updated: "2026-12-26"               // date your stock list was last updated
+  updated: "2026-12-27"               // date your stock list was last updated
 };
 
 /* Product lines. img = the picture used for that line at the top of the page. */
@@ -61,7 +61,7 @@ window.STOCK = [
   { game:"Pokémon", set:"30th Celebration", format:"Mini Tin",                 name:"30th Celebration Mini Tin",                             status:"in",  qty:200, moq:40, release:"2026-10-02", price:null, img:"img/s-30th-mini-tin.webp" },
   { game:"Pokémon", set:"30th Celebration", format:"Ultra-Premium Collection", name:"30th Celebration Ultra-Premium Collection, Day & Night set", status:"order", qty:30, moq:5, unit:"sets", feature:"upc", title:"30th Celebration UPC, Day & Night set", noteKey:"note.upc", release:"2026-11-06", price:null, img:"img/s-30th-upc.webp" },
   { game:"Pokémon", set:"30th Celebration", format:"Poster Collection",        name:"30th Celebration Poster Collection",                    status:"in",  qty:72,  moq:24, release:"2026-09-16", price:null, img:"img/s-30th-poster.webp" },
-  { game:"Pokémon", set:"30th Celebration", format:"Costco Bundle",            name:"30th Celebration Costco Bundle (Elite Trainer Box + Booster Bundle)", status:"in", qty:50, moq:6, note:"Costco exclusive 2-pack: one Elite Trainer Box and one Booster Bundle", release:"2026-10-02", price:null, img:"img/s-30th-costco.webp" },
+  { game:"Pokémon", set:"30th Celebration", format:"Costco Bundle",            name:"30th Celebration Costco Bundle (Elite Trainer Box + Booster Bundle)", status:"soon", qty:0, moq:6, note:"Costco exclusive 2-pack: one Elite Trainer Box and one Booster Bundle", release:"2026-10-02", price:null, img:"img/s-30th-costco.webp" },
   { game:"Pokémon", set:"30th Celebration", format:"Figure Collection",        name:"30th Celebration Figure Collection (Mew)",              status:"in",  qty:50,  moq:6,  release:"2026-11-06", price:null, img:"img/s-30th-mew.webp" },
   { game:"Pokémon", set:"30th Celebration", format:"Premium Collection",       name:"30th Celebration Ditto Premium Collection",             status:"in",  qty:50,  moq:6,  release:"2026-11-06", price:null, img:"img/s-30th-ditto.webp" },
 
