@@ -44,7 +44,7 @@ document.addEventListener('click', e => { if (!e.target.closest('[data-theme-btn
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=45">
+<link rel="stylesheet" href="/site.css?v=46">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">跳到正文</a>
@@ -61,6 +61,7 @@ document.addEventListener('click', e => { if (!e.target.closest('[data-theme-btn
       <a href="#shipping" data-i18n="nav.ship">运输</a>
       <a href="#terms" data-i18n="nav.terms">条款</a>
       <a href="#about" data-i18n="nav.about">关于我们</a>
+      <a href="/zh-hans/faq.html" data-i18n="nav.faq">常见问题</a>
     </nav>
     <div class="lang">
       <button class="lang-btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
@@ -86,6 +87,7 @@ document.addEventListener('click', e => { if (!e.target.closest('[data-theme-btn
     <a href="#shipping" data-i18n="nav.ship">运输</a>
     <a href="#terms" data-i18n="nav.terms">条款</a>
     <a href="#about" data-i18n="nav.about">关于我们</a>
+    <a href="/zh-hans/faq.html" data-i18n="nav.faq">常见问题</a>
     <a href="#contact" data-i18n="contactUs">联系我们</a>
     <a class="m-wa" href="https://wa.me/12899465537" target="_blank" rel="noopener"><svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2z" fill="#25d366"/><path d="M8.7 7.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.1.4 0 .5.7 1.2 1.7 2.1 2.9 2.8.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.4 0 .5-.1 1.2-.6 1.6-.6.5-1.4.7-2.2.5-2.8-.8-5-3-5.9-5.7-.3-.9-.1-1.8.4-2.4z" fill="#fff"/></svg>WhatsApp</a>
     <button class="m-theme" data-theme-btn type="button" aria-pressed="false"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-i18n="dark">深色模式</span></button>
@@ -148,7 +150,7 @@ document.addEventListener('click', e => { if (!e.target.closest('[data-theme-btn
   <ol class="steps">
     <li><h3 data-i18n="ord.s1h">加入购物车</h3><p data-i18n="ord.s1p">在有货的产品上点击加入购物车，用 + 和 − 调整数量。</p></li>
     <li><h3 data-i18n="ord.s2h">发送给我们</h3><p data-i18n="ord.s2p">附上店铺名称和收货地址发送购物车。我们会在一个工作日内回复价格、库存和 运费。</p></li>
-    <li><h3 data-i18n="ord.s3h">确认并付款</h3><p data-i18n="ord.s3p">我们会发送您已打包订单的照片或视频。通过 Interac e-Transfer 或电汇付款，款项到账后即为您保留库存。</p></li>
+    <li><h3 data-i18n="ord.s3h">确认并付款</h3><p data-i18n="ord.s3p">我们会发送您已打包订单的照片或视频。通过 Wise、SWIFT 银行电汇或 Interac e-Transfer 付款，款项到账后即为您保留库存。</p></li>
     <li><h3 data-i18n="ord.s4h">发货</h3><p data-i18n="ord.s4p">订单在 1–2 个工作日内打包并通过 DHL Express 发出，当天邮件发送追踪号。</p></li>
   </ol>
   <p class="faq-link"><a href="/zh-hans/faq.html" data-i18n="faq.see">查看有关订购、付款和进口税的常见问题</a></p>
@@ -209,10 +211,10 @@ document.addEventListener('click', e => { if (!e.target.closest('[data-theme-btn
       <h2 data-i18n="terms.title">批发条款</h2>
       <p class="muted" data-i18n="terms.lead">除书面报价另有说明外，适用于所有订单。以英文版本为准。</p>
     </div>
-    <div><p class="sum" data-i18n="terms.sum">报价以加元计算，有效期至发票上注明的日期。发货前须通过 Interac e-Transfer 或电汇付清全款。大额订单可先付 50% 定金保留库存。如有损坏，请在 3 个工作日内告知。</p>
+    <div><p class="sum" data-i18n="terms.sum">报价以加元计算，有效期至发票上注明的日期。发货前须通过 Wise、SWIFT 银行电汇或 Interac e-Transfer 付清全款。大额订单可先付 50% 定金保留库存。如有损坏，请在 3 个工作日内告知。</p>
       <details><summary data-i18n="more.terms">查看完整条款（英文）</summary><dl class="terms-list" lang="en">
       <dt>Quotes and prices</dt><dd>Prices are in Canadian dollars and confirmed on your written quote. Sealed product prices change often, so a quote holds until the invoice due date shown on it.</dd>
-      <dt>Payment</dt><dd>Interac e-Transfer or wire transfer. Orders are paid in full before they ship. Bank and currency conversion fees are the buyer's. We don't take cards or crypto for wholesale orders.</dd>
+      <dt>Payment</dt><dd>Wise, SWIFT bank transfer or Interac e-Transfer. Orders are paid in full before they ship. Bank and currency conversion fees are the buyer's. We don't take cards or crypto for wholesale orders.</dd>
       <dt>Deposits</dt><dd>Large orders and preorders can be reserved with a 50% deposit. We send photos or a video of the packed order, and the balance is due before it ships. If we can't supply an order, the deposit is refunded in full.</dd>
       <dt>First orders</dt><dd>Before a new buyer pays the balance, we send photos or a short video of their exact order, packed and labelled with their store name and the date.</dd>
       <dt>Confirming an order</dt><dd>A cart or quote request doesn't reserve stock. Your order is confirmed and your stock held once the invoice or deposit is paid.</dd>
@@ -236,7 +238,7 @@ document.addEventListener('click', e => { if (!e.target.closest('[data-theme-btn
       <dt>Who we are</dt><dd>TDZ Collectibles, a registered Ontario business. Questions about your information go to <a href="mailto:info@tdztcg.com">info@tdztcg.com</a>, and we answer within 30 days, usually much sooner.</dd>
       <dt>What we collect</dt><dd>Only what you send us: your name, store or company name, email, ship-to location, message and the products in your cart. If you contact us on WhatsApp, KakaoTalk, Instagram, by email or phone, we receive what you send there. When you order, we also keep your invoice, payment and shipping details.</dd>
       <dt>Why we use it</dt><dd>To answer your questions, prepare quotes, process and ship orders, issue invoices and keep the business and tax records Canadian law requires. We don't send marketing emails unless you ask us to, and we never sell or rent your information.</dd>
-      <dt>Who we share it with</dt><dd>Only the services needed to run your order: our form service (Formspree) delivers website messages to us, DHL receives the shipping address and customs details for your parcel, our bank processes payments, and our accountant and the Canada Revenue Agency see records as tax law requires. WhatsApp and Instagram are run by Meta, and KakaoTalk by Kakao, under their own privacy policies.</dd>
+      <dt>Who we share it with</dt><dd>Only the services needed to run your order: our form service (Formspree) delivers website messages to us, DHL receives the shipping address and customs details for your parcel, our bank and Wise process payments, and our accountant and the Canada Revenue Agency see records as tax law requires. WhatsApp and Instagram are run by Meta, and KakaoTalk by Kakao, under their own privacy policies.</dd>
       <dt>Outside Canada</dt><dd>Some of these services, including Formspree, DHL, Meta and Kakao, store or process data in the United States, South Korea or other countries, where it can be subject to local laws.</dd>
       <dt>Your browser</dt><dd>Your cart, language and light or dark mode choice are saved in your own browser so they're there when you come back. They aren't sent to us until you send a request. The site has no advertising or tracking cookies and no analytics. Fonts load from Google Fonts, which receives your IP address to deliver them.</dd>
       <dt>How long we keep it</dt><dd>Messages that don't lead to an order are deleted within 2 years. Order, invoice and payment records are kept for 6 years, as the Canada Revenue Agency requires.</dd>
@@ -328,9 +330,9 @@ document.addEventListener('click', e => { if (!e.target.closest('[data-theme-btn
 <a class="wa-fab off" href="https://wa.me/12899465537" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2z" fill="#25d366"/><path d="M8.7 7.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.1.4 0 .5.7 1.2 1.7 2.1 2.9 2.8.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.4 0 .5-.1 1.2-.6 1.6-.6.5-1.4.7-2.2.5-2.8-.8-5-3-5.9-5.7-.3-.9-.1-1.8.4-2.4z" fill="#fff"/></svg></a>
 
 <script>window.PAGE_LANG='zh-Hans'</script>
-<script src="/i18n.js?v=45"></script>
-<script src="/stock.js?v=45"></script>
-<script src="/site.js?v=45"></script>
-<script src="/zoom.js?v=45"></script>
+<script src="/i18n.js?v=46"></script>
+<script src="/stock.js?v=46"></script>
+<script src="/site.js?v=46"></script>
+<script src="/zoom.js?v=46"></script>
 </body>
 </html>
