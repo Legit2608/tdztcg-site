@@ -25,13 +25,13 @@ window.SITE = {
 
 /* Product lines. img = the picture used for that line at the top of the page. */
 window.SETS = [   // order = most in demand first; the stock list follows this order
-  { set:"30th Celebration",         game:"Pokémon",   img:"img/30th-etb.webp" },
-  { set:"Ascended Heroes",          game:"Pokémon",   img:"img/ah-etb.webp" },
-  { set:"One Piece",                game:"One Piece", img:"img/op-heroines-gift.webp" },
-  { set:"Prismatic Evolutions",     game:"Pokémon",   img:"img/pe-etb.webp" },
-  { set:"Destined Rivals",          game:"Pokémon",   img:"img/dri-etb.webp" },
-  { set:"Black Bolt & White Flare", game:"Pokémon",   img:"img/bbwf-heavy-hitters.webp" },
-  { set:"Delta Reign",              game:"Pokémon",   img:"img/dr-etb.webp" }
+  { set:"30th Celebration",         game:"Pokémon",   img:"img/s-30th-etb.webp" },
+  { set:"Ascended Heroes",          game:"Pokémon",   img:"img/s-ah-etb.webp" },
+  { set:"One Piece",                game:"One Piece", img:"img/s-op-heroines-gift.webp" },
+  { set:"Prismatic Evolutions",     game:"Pokémon",   img:"img/s-pe-etb.webp" },
+  { set:"Destined Rivals",          game:"Pokémon",   img:"img/s-dri-etb.webp" },
+  { set:"Black Bolt & White Flare", game:"Pokémon",   img:"img/s-bbwf-heavy-hitters.webp" },
+  { set:"Delta Reign",              game:"Pokémon",   img:"img/s-dr-etb.webp" }
 ];
 
 /* status: "in"   = in stock
@@ -54,46 +54,46 @@ window.SETS = [   // order = most in demand first; the stock list follows this o
 
 window.STOCK = [
   // 30th Celebration
-  { game:"Pokémon", set:"30th Celebration", format:"Elite Trainer Box",        name:"30th Celebration Elite Trainer Box",                    status:"in",  qty:100, moq:10, release:"2026-09-16", price:null, img:"img/30th-etb.webp" },
-  { game:"Pokémon", set:"30th Celebration", format:"Pokémon Center ETB",       name:"30th Celebration Pokémon Center Elite Trainer Box",     status:"low", qty:20,  moq:4,  release:"2026-09-16", price:null, img:"img/30th-pc-etb.webp" },
-  { game:"Pokémon", set:"30th Celebration", format:"Booster Bundle",           name:"30th Celebration Booster Bundle",                       status:"in",  qty:200, moq:20, release:"2026-10-02", price:null, img:"img/30th-bundle.webp" },
-  { game:"Pokémon", set:"30th Celebration", format:"Mini Tin",                 name:"30th Celebration Mini Tin",                             status:"in",  qty:200, moq:40, release:"2026-10-02", price:null, img:"img/30th-mini-tin.webp" },
-  { game:"Pokémon", set:"30th Celebration", format:"Ultra-Premium Collection", name:"30th Celebration Ultra-Premium Collection, Day & Night set", status:"order", qty:30, moq:5, unit:"sets", feature:"upc", title:"30th Celebration UPC, Day & Night set", noteKey:"note.upc", release:"2026-11-06", price:null, img:"img/30th-upc.webp" },
-  { game:"Pokémon", set:"30th Celebration", format:"Poster Collection",        name:"30th Celebration Poster Collection",                    status:"in",  qty:72,  moq:24, release:"2026-09-16", price:null, img:"img/30th-poster.webp" },
-  { game:"Pokémon", set:"30th Celebration", format:"Costco Bundle",            name:"30th Celebration Costco Bundle (Elite Trainer Box + Booster Bundle)", status:"in", qty:50, moq:6, note:"Costco exclusive 2-pack: one Elite Trainer Box and one Booster Bundle", release:"2026-10-02", price:null, img:"img/30th-costco.webp" },
-  { game:"Pokémon", set:"30th Celebration", format:"Figure Collection",        name:"30th Celebration Figure Collection (Mew)",              status:"in",  qty:50,  moq:6,  release:"2026-11-06", price:null, img:"img/30th-mew.webp" },
-  { game:"Pokémon", set:"30th Celebration", format:"Premium Collection",       name:"30th Celebration Ditto Premium Collection",             status:"in",  qty:50,  moq:6,  release:"2026-11-06", price:null, img:"img/30th-ditto.webp" },
+  { game:"Pokémon", set:"30th Celebration", format:"Elite Trainer Box",        name:"30th Celebration Elite Trainer Box",                    status:"in",  qty:100, moq:10, release:"2026-09-16", price:null, img:"img/s-30th-etb.webp" },
+  { game:"Pokémon", set:"30th Celebration", format:"Pokémon Center ETB",       name:"30th Celebration Pokémon Center Elite Trainer Box",     status:"low", qty:20,  moq:4,  release:"2026-09-16", price:null, img:"img/s-30th-pc-etb.webp" },
+  { game:"Pokémon", set:"30th Celebration", format:"Booster Bundle",           name:"30th Celebration Booster Bundle",                       status:"in",  qty:200, moq:20, release:"2026-10-02", price:null, img:"img/s-30th-bundle.webp" },
+  { game:"Pokémon", set:"30th Celebration", format:"Mini Tin",                 name:"30th Celebration Mini Tin",                             status:"in",  qty:200, moq:40, release:"2026-10-02", price:null, img:"img/s-30th-mini-tin.webp" },
+  { game:"Pokémon", set:"30th Celebration", format:"Ultra-Premium Collection", name:"30th Celebration Ultra-Premium Collection, Day & Night set", status:"order", qty:30, moq:5, unit:"sets", feature:"upc", title:"30th Celebration UPC, Day & Night set", noteKey:"note.upc", release:"2026-11-06", price:null, img:"img/s-30th-upc.webp" },
+  { game:"Pokémon", set:"30th Celebration", format:"Poster Collection",        name:"30th Celebration Poster Collection",                    status:"in",  qty:72,  moq:24, release:"2026-09-16", price:null, img:"img/s-30th-poster.webp" },
+  { game:"Pokémon", set:"30th Celebration", format:"Costco Bundle",            name:"30th Celebration Costco Bundle (Elite Trainer Box + Booster Bundle)", status:"in", qty:50, moq:6, note:"Costco exclusive 2-pack: one Elite Trainer Box and one Booster Bundle", release:"2026-10-02", price:null, img:"img/s-30th-costco.webp" },
+  { game:"Pokémon", set:"30th Celebration", format:"Figure Collection",        name:"30th Celebration Figure Collection (Mew)",              status:"in",  qty:50,  moq:6,  release:"2026-11-06", price:null, img:"img/s-30th-mew.webp" },
+  { game:"Pokémon", set:"30th Celebration", format:"Premium Collection",       name:"30th Celebration Ditto Premium Collection",             status:"in",  qty:50,  moq:6,  release:"2026-11-06", price:null, img:"img/s-30th-ditto.webp" },
 
   // Prismatic Evolutions
-  { game:"Pokémon", set:"Prismatic Evolutions", format:"Super-Premium Collection", name:"Prismatic Evolutions Super-Premium Collection",    status:"in",  qty:200, moq:10, release:"2025-02-07", price:null, img:"img/pe-spc.webp" },
-  { game:"Pokémon", set:"Prismatic Evolutions", format:"Elite Trainer Box",        name:"Prismatic Evolutions Elite Trainer Box",           status:"low", qty:30,  moq:10, release:"2025-01-17", price:null, img:"img/pe-etb.webp" },
-  { game:"Pokémon", set:"Prismatic Evolutions", format:"Pokémon Center ETB",       name:"Prismatic Evolutions Pokémon Center Elite Trainer Box", status:"soon", qty:0, moq:4, release:"2025-01-17", price:null, img:"img/pe-pc-etb.webp" },
-  { game:"Pokémon", set:"Prismatic Evolutions", format:"Booster Bundle",           name:"Prismatic Evolutions Booster Bundle",              status:"in",  qty:200, moq:40, release:"2025-01-24", price:null, img:"img/pe-bundle.webp" },
-  { game:"Pokémon", set:"Prismatic Evolutions", format:"Mini Tin",                 name:"Prismatic Evolutions Mini Tin",                    status:"out", qty:0,   moq:10, release:"2025-01-31", price:null, img:"img/pe-mini-tin.webp" },
+  { game:"Pokémon", set:"Prismatic Evolutions", format:"Super-Premium Collection", name:"Prismatic Evolutions Super-Premium Collection",    status:"in",  qty:200, moq:10, release:"2025-02-07", price:null, img:"img/s-pe-spc.webp" },
+  { game:"Pokémon", set:"Prismatic Evolutions", format:"Elite Trainer Box",        name:"Prismatic Evolutions Elite Trainer Box",           status:"low", qty:30,  moq:10, release:"2025-01-17", price:null, img:"img/s-pe-etb.webp" },
+  { game:"Pokémon", set:"Prismatic Evolutions", format:"Pokémon Center ETB",       name:"Prismatic Evolutions Pokémon Center Elite Trainer Box", status:"soon", qty:0, moq:4, release:"2025-01-17", price:null, img:"img/s-pe-pc-etb.webp" },
+  { game:"Pokémon", set:"Prismatic Evolutions", format:"Booster Bundle",           name:"Prismatic Evolutions Booster Bundle",              status:"in",  qty:200, moq:40, release:"2025-01-24", price:null, img:"img/s-pe-bundle.webp" },
+  { game:"Pokémon", set:"Prismatic Evolutions", format:"Mini Tin",                 name:"Prismatic Evolutions Mini Tin",                    status:"out", qty:0,   moq:10, release:"2025-01-31", price:null, img:"img/s-pe-mini-tin.webp" },
 
   // Ascended Heroes
-  { game:"Pokémon", set:"Ascended Heroes", format:"Booster Bundle",            name:"Ascended Heroes Booster Bundle",                        status:"in",  qty:100, moq:20, release:"2026-02-13", price:null, img:"img/ah-bundle.webp" },
-  { game:"Pokémon", set:"Ascended Heroes", format:"Pokémon Center ETB",        name:"Ascended Heroes Pokémon Center Elite Trainer Box",      status:"low", qty:12,  moq:4,  release:"2026-02-13", price:null, img:"img/ah-pc-etb.webp" },
-  { game:"Pokémon", set:"Ascended Heroes", format:"Elite Trainer Box",         name:"Ascended Heroes Elite Trainer Box",                     status:"out", qty:0,   moq:10, release:"2026-02-13", price:null, img:"img/ah-etb.webp" },
-  { game:"Pokémon", set:"Ascended Heroes", format:"Mini Tin",                  name:"Ascended Heroes Mini Tin",                              status:"out", qty:0,   moq:10, release:"2026-01-30", price:null, img:"img/ah-mini-tin.webp" },
-  { game:"Pokémon", set:"Ascended Heroes", format:"Poster Collection",         name:"Ascended Heroes Premium Poster Collection (Mega Lucario / Mega Gardevoir)", status:"out", qty:0, moq:6, release:"2026-01-30", price:null, img:"img/ah-poster.webp" },
+  { game:"Pokémon", set:"Ascended Heroes", format:"Booster Bundle",            name:"Ascended Heroes Booster Bundle",                        status:"in",  qty:100, moq:20, release:"2026-02-13", price:null, img:"img/s-ah-bundle.webp" },
+  { game:"Pokémon", set:"Ascended Heroes", format:"Pokémon Center ETB",        name:"Ascended Heroes Pokémon Center Elite Trainer Box",      status:"low", qty:12,  moq:4,  release:"2026-02-13", price:null, img:"img/s-ah-pc-etb.webp" },
+  { game:"Pokémon", set:"Ascended Heroes", format:"Elite Trainer Box",         name:"Ascended Heroes Elite Trainer Box",                     status:"out", qty:0,   moq:10, release:"2026-02-13", price:null, img:"img/s-ah-etb.webp" },
+  { game:"Pokémon", set:"Ascended Heroes", format:"Mini Tin",                  name:"Ascended Heroes Mini Tin",                              status:"out", qty:0,   moq:10, release:"2026-01-30", price:null, img:"img/s-ah-mini-tin.webp" },
+  { game:"Pokémon", set:"Ascended Heroes", format:"Poster Collection",         name:"Ascended Heroes Premium Poster Collection (Mega Lucario / Mega Gardevoir)", status:"out", qty:0, moq:6, release:"2026-01-30", price:null, img:"img/s-ah-poster.webp" },
 
   // Delta Reign (SAMPLE quantities and MOQs — replace with yours)
-  { game:"Pokémon", set:"Delta Reign", format:"Booster Display",     name:"Delta Reign Booster Display Box (36 packs)",         status:"in", qty:60,  moq:6,  release:"2026-11-06", price:null, img:"img/dr-display.webp" },
-  { game:"Pokémon", set:"Delta Reign", format:"Elite Trainer Box",   name:"Delta Reign Elite Trainer Box",                      status:"in", qty:100, moq:10, release:"2026-11-06", price:null, img:"img/dr-etb.webp" },
-  { game:"Pokémon", set:"Delta Reign", format:"Pokémon Center ETB",  name:"Delta Reign Pokémon Center Elite Trainer Box",       status:"in", qty:24,  moq:4,  release:"2026-11-06", price:null, img:"img/dr-pc-etb.webp" },
-  { game:"Pokémon", set:"Delta Reign", format:"Booster Bundle",      name:"Delta Reign Booster Bundle",                         status:"in", qty:200, moq:20, release:"2026-11-06", price:null, img:"img/dr-bundle.webp" },
-  { game:"Pokémon", set:"Delta Reign", format:"Blister",             name:"Delta Reign Blisters (assorted)",                    status:"in", qty:144, moq:24, release:"2026-11-06", price:null, img:"img/dr-blister.webp" },
+  { game:"Pokémon", set:"Delta Reign", format:"Booster Display",     name:"Delta Reign Booster Display Box (36 packs)",         status:"in", qty:60,  moq:6,  release:"2026-11-06", price:null, img:"img/s-dr-display.webp" },
+  { game:"Pokémon", set:"Delta Reign", format:"Elite Trainer Box",   name:"Delta Reign Elite Trainer Box",                      status:"in", qty:100, moq:10, release:"2026-11-06", price:null, img:"img/s-dr-etb.webp" },
+  { game:"Pokémon", set:"Delta Reign", format:"Pokémon Center ETB",  name:"Delta Reign Pokémon Center Elite Trainer Box",       status:"in", qty:24,  moq:4,  release:"2026-11-06", price:null, img:"img/s-dr-pc-etb.webp" },
+  { game:"Pokémon", set:"Delta Reign", format:"Booster Bundle",      name:"Delta Reign Booster Bundle",                         status:"in", qty:200, moq:20, release:"2026-11-06", price:null, img:"img/s-dr-bundle.webp" },
+  { game:"Pokémon", set:"Delta Reign", format:"Blister",             name:"Delta Reign Blisters (assorted)",                    status:"in", qty:144, moq:24, release:"2026-11-06", price:null, img:"img/s-dr-blister.webp" },
 
   // Black Bolt & White Flare
-  { game:"Pokémon", set:"Black Bolt & White Flare", format:"Premium Collection", name:"Unova Heavy Hitters Premium Collection",  status:"in", qty:30, moq:2, release:"2025-11-20", price:null, img:"img/bbwf-heavy-hitters.webp" },
+  { game:"Pokémon", set:"Black Bolt & White Flare", format:"Premium Collection", name:"Unova Heavy Hitters Premium Collection",  status:"in", qty:30, moq:2, release:"2025-11-20", price:null, img:"img/s-bbwf-heavy-hitters.webp" },
 
   // One Piece Heroines
-  { game:"One Piece", set:"One Piece", format:"Gift Collection", name:"Heroines Gift Collection", status:"in", qty:96, moq:6, release:"2026-11-20", price:null, img:"img/op-heroines-gift.webp" },
+  { game:"One Piece", set:"One Piece", format:"Gift Collection", name:"Heroines Gift Collection", status:"in", qty:96, moq:6, release:"2026-11-20", price:null, img:"img/s-op-heroines-gift.webp" },
 
   // New lines go at the end of this list: buyers' saved carts remember products by their position
-  { game:"Pokémon", set:"Ascended Heroes", format:"Booster Packs", name:"Ascended Heroes Booster Packs (loose, sealed)", status:"order", qty:1000, moq:100, unit:"packs", feature:"ah-packs", title:"Ascended Heroes booster packs", noteKey:"note.ahpack", release:"2026-01-30", price:null, img:"img/ah-pack.webp?v=2" },
-  { game:"Pokémon", set:"Destined Rivals", format:"Elite Trainer Box", name:"Destined Rivals Elite Trainer Box", status:"order", qty:0, moq:10, release:"2025-05-30", price:null, img:"img/dri-etb.webp" }
+  { game:"Pokémon", set:"Ascended Heroes", format:"Booster Packs", name:"Ascended Heroes Booster Packs (loose, sealed)", status:"order", qty:1000, moq:100, unit:"packs", feature:"ah-packs", title:"Ascended Heroes booster packs", noteKey:"note.ahpack", release:"2026-01-30", price:null, img:"img/s-ah-pack.webp" },
+  { game:"Pokémon", set:"Destined Rivals", format:"Elite Trainer Box", name:"Destined Rivals Elite Trainer Box", status:"order", qty:0, moq:10, release:"2025-05-30", price:null, img:"img/s-dri-etb.webp" }
 ];
 
 /* Shipping table on the site: one row per region we ship to.
