@@ -31,9 +31,10 @@ document.addEventListener('click', e => { if (!e.target.closest('[data-theme-btn
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=40">
+<link rel="stylesheet" href="/site.css?v=41">
 </head>
 <body>
+<a class="skip" href="#main">跳至主要內容</a>
 <header class="top">
   <div class="top-in">
     <a class="logo" href="/zh-hant.html" aria-label="TDZ TCG home">
@@ -76,7 +77,7 @@ document.addEventListener('click', e => { if (!e.target.closest('[data-theme-btn
     <button class="m-theme" data-theme-btn type="button" aria-pressed="false"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-i18n="dark">深色模式</span></button>
   </nav>
 </header>
-<main class="band pp">
+<main class="band pp" id="main" tabindex="-1">
   <p class="crumbs"><a href="/zh-hant.html#stock">現有庫存</a> / Ascended Heroes</p>
   <div class="pp-top">
     <div class="pp-left">
@@ -98,9 +99,9 @@ document.addEventListener('click', e => { if (!e.target.closest('[data-theme-btn
   <p class="legal">TDZ Collectibles, info@tdztcg.com, (289) 946-5537. 僅限企業客戶。TDZ Collectibles 為獨立經銷商，與 The Pokémon Company、任天堂、Creatures、GAME FREAK、萬代及尾田榮一郎/集英社/東映動畫無任何關聯。所有商標歸其各自所有者所有。</p>
 </footer>
 <script>window.PAGE_LANG='zh-Hant';window.PRODUCT_ID=26</script>
-<script src="/i18n.js?v=40"></script>
-<script src="/stock.js?v=40"></script>
-<script src="/product.js?v=40"></script>
-<script src="/zoom.js?v=40"></script>
+<script src="/i18n.js?v=41"></script>
+<script src="/stock.js?v=41"></script>
+<script src="/product.js?v=41"></script>
+<script src="/zoom.js?v=41"></script>
 </body>
 </html>
