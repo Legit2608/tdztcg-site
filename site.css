@@ -312,3 +312,39 @@ dt{border-bottom:0;padding-bottom:0}
 h1,h2,h3{overflow-wrap:break-word;hyphens:manual}
 :lang(de) h2{hyphens:auto}
 .foot a{overflow-wrap:anywhere;hyphens:auto}
+
+/* photos of real shipments */
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
+.photos figure,.pp-photo{margin:0}
+.photos img,.pp-photo img{display:block;width:100%;height:auto;border-radius:8px}
+figcaption{margin-top:8px;font-size:14px;line-height:1.4;color:#3c4150}
+.shipments+.ordering{padding-top:0}
+.card h3 a,.feat h2 a{text-decoration:none}
+.card h3 a:hover,.feat h2 a:hover{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+.langs{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:28px}
+.foot .langs a{font-size:14px}
+
+/* product pages */
+.pp{padding-top:clamp(20px,3vw,36px)}
+.pp .crumbs{font-size:14px;color:var(--muted);margin-bottom:20px}
+.pp-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.pp-img{border:1px solid var(--line);border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:#fff}
+.pp-img img{width:100%;height:100%;object-fit:cover;display:block}
+.pp h1{font-size:clamp(28px,3.4vw,42px);max-width:none;overflow-wrap:break-word}
+.pp-lead{margin:14px 0 0;color:#3c4150;max-width:60ch}
+.pp .badge{position:static;display:inline-block;margin-right:8px}
+.pp-when{margin:16px 0 12px;font-size:15px;color:#3c4150}
+.pp-buy{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.pp-buy .qty{width:210px}
+.pp-buy .btn{min-height:47px}
+.pp dl{margin-top:24px;grid-template-columns:max-content minmax(0,1fr);border-top:1px solid var(--line)}
+.pp dt,.pp dd{padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.pp-photo{max-width:720px}
+.pp h2{font-size:24px;margin-bottom:16px}
+.pp-sec{margin-top:clamp(36px,5vw,64px)}
+.pp-head .logo{margin-right:auto!important}
+.pp-head .nav{flex:0 1 auto;gap:28px;margin-right:20px}
+@media(max-width:760px){.pp-top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.photos{gap:16px 10px}.photos figcaption{font-size:13px}}
+.count{white-space:nowrap}
+@media(max-width:430px){.cart-btn{padding:0 8px;gap:5px}.top .btn-brand{padding:0 10px}}

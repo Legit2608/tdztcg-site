@@ -8,6 +8,7 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 
 /* ---------- language: saved choice, else the visitor's browser/device language, else English ---------- */
 const pickLang = () => {
+  if (window.PAGE_LANG) return window.PAGE_LANG;   // set on ko.html, zh-hant.html and the other language pages
   try { const saved = localStorage.getItem('tdz-lang'); if (saved && I18N[saved]) return saved; } catch (_) {}
   for (const raw of navigator.languages || [navigator.language || 'en']) {
     const l = raw.toLowerCase();
@@ -18,6 +19,10 @@ const pickLang = () => {
   return 'en';
 };
 let lang = pickLang();
+const homeUrl = l => l === 'en' ? '/' : `/${l.toLowerCase()}.html`;
+/* every product has its own page, made by tdz-tcg-build/build.js; the address comes from the product name */
+const slug = n => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const pageUrl = p => `/${{ko: 'ko', 'zh-Hant': 'zh-hant', 'zh-Hans': 'zh-hans'}[lang] || 'p'}/${slug(p.name)}.html`;
 const t = (key, vars = {}) => {
   let s = (I18N[lang] && I18N[lang][key]) ?? I18N.en[key] ?? key;
   for (const k in vars) s = s.replaceAll(`{${k}}`, vars[k]);
@@ -109,7 +114,7 @@ const renderTop = () => {
   $('feature').innerHTML = STOCK.filter(p => p.feature && canBuy(p)).slice(0, 2).map(p => `<article class="card feat" id="${esc(p.feature)}">
       <div class="art${fit(p.img)}"><img src="${esc(p.img)}" alt="${esc(p.name)}" width="578" height="325" decoding="async"><span class="badge ${ST[p.status].cls}">${esc(t(ST[p.status].key))}</span></div>
       <div class="card-body">
-        <h2>${esc(p.title || p.name)}</h2>
+        <h2><a href="${pageUrl(p)}">${esc(p.title || p.name)}</a></h2>
         ${noteFor(p) ? `<p class="card-note">${esc(noteFor(p))}</p>` : ''}
         <p class="card-note">${esc(timing(p))}</p>
         <div class="card-foot" data-foot="${p.id}">${footFor(p)}</div>
@@ -179,7 +184,7 @@ const renderGrid = () => {
       <div class="art${fit(p.img)}"><img src="${esc(p.img)}" alt="${esc(p.name)}" width="578" height="325" loading="lazy" decoding="async"><span class="badge ${st.cls}">${esc(t(st.key))}</span>${deal ? `<span class="badge b-deal">${esc(t('deal'))}</span>` : ''}</div>
       <div class="card-body">
         <span class="card-set">${esc(p.set)}</span>
-        <h3>${esc(p.name)}</h3>
+        <h3><a href="${pageUrl(p)}">${esc(p.name)}</a></h3>
         ${p.price ? `<p class="price">CA$${Number(p.price).toFixed(2)}</p>` : ''}
         ${note ? `<p class="card-note">${esc(note)}</p>` : ''}
         ${sub ? `<p class="card-note">${esc(sub)}</p>` : ''}
@@ -199,10 +204,9 @@ if (/^#[\w-]+$/.test(location.hash)) document.querySelector(`#feature ${location
 const openLang = v => { $('langMenu').hidden = !v; $('langBtn').setAttribute('aria-expanded', v); if (v) $('langMenu').querySelector('[aria-selected=true]')?.focus(); };
 const setLang = code => {
   if (!I18N[code]) return;
-  lang = code;
   try { localStorage.setItem('tdz-lang', code); } catch (_) {}
-  openLang(false);
-  renderAll();
+  if (code === lang) { openLang(false); return; }
+  location.href = homeUrl(code) + (location.hash === '#cart' ? '' : location.hash);
 };
 $('langMenu').addEventListener('keydown', e => {
   const items = [...$('langMenu').children], i = items.indexOf(document.activeElement);
@@ -251,6 +255,8 @@ document.addEventListener('change', e => {
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('[data-qty]')) e.target.blur(); });
 document.addEventListener('focusin', e => { if (e.target.matches('[data-qty]')) e.target.select(); });
 let qT; $('q').addEventListener('input', e => { clearTimeout(qT); qT = setTimeout(() => { state.q = e.target.value; renderGrid(); }, 150); });
+
+if (location.hash === '#cart') openDrawer(true);   // product pages link to the cart this way
 
 /* ---------- quote request window (opened from the cart) ---------- */
 const openQuote = v => {

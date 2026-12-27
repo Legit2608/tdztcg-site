@@ -8,6 +8,7 @@ window.LANGS = [
 
 window.I18N = {
 en: {
+  "ph.title":"Recent shipments", "ph.lead":"Real orders and stock from us and our partner, Northline Supply. We leave customer names out.", "ph.c1":"30th Celebration UPCs and Prismatic SPCs, shipped to Hong Kong", "ph.c2":"100 Unova Heavy Hitters boxes, shipped to Hong Kong", "ph.c3":"500 Ascended Heroes packs, shipped to South Korea", "ph.c4":"New stock: 30th Celebration UPCs, ETBs and more",
   "st.order":"Available to order", "shipsOrder":"Ship date confirmed on your quote", "note.upc":"One Day box and one Night box in every set. Sold as sets only.", "note.ahpack":"Factory-sealed English packs, taken from Ascended Heroes tins and shipped loose.",
   "qtyLabel":"Quantity", "inCartShort":"in cart", "sugg":"Suggested qty: {n}", "useSugg":"Use",
   "qm.send":"Send quote request", "sending":"Sending…", "qm.sentTitle":"Request sent", "qm.sent":"Thanks, we've received your quote request. We'll reply to {e} within one business day.", "f.sent":"Thanks, your message has been sent. We'll reply within one business day.", "f.fail":"That didn't send. Check your connection and try again, or message us on WhatsApp or at {e}.", "priv.title":"Privacy policy", "priv.lead":"How we handle the information you send us. Last updated December 1, 2026.", "foot.priv":"Privacy policy",
@@ -60,6 +61,7 @@ en: {
   legal:"B2B only. TDZ Collectibles is an independent distributor and is not affiliated with The Pokémon Company, Nintendo, Creatures, GAME FREAK, Bandai or Eiichiro Oda/Shueisha/Toei Animation. All trademarks belong to their owners."
 },
 fr: {
+  "ph.title":"Envois récents", "ph.lead":"De vraies commandes et du vrai stock, chez nous et chez notre partenaire Northline Supply. Les noms des clients ne sont pas affichés.", "ph.c1":"UPC 30th Celebration et SPC Prismatic, expédiés à Hong Kong", "ph.c2":"100 coffrets Unova Heavy Hitters, expédiés à Hong Kong", "ph.c3":"500 boosters Ascended Heroes, expédiés en Corée du Sud", "ph.c4":"Nouveau stock : UPC et ETB 30th Celebration, et plus",
   "st.order":"Disponible sur commande", "shipsOrder":"Date d'expédition confirmée sur votre soumission", "note.upc":"Un coffret Day et un coffret Night par ensemble. Vendu en ensembles seulement.", "note.ahpack":"Boosters anglais scellés en usine, retirés de boîtes métalliques Ascended Heroes et expédiés à l'unité.",
   "qtyLabel":"Quantité", "inCartShort":"au panier", "sugg":"Quantité suggérée : {n}", "useSugg":"Appliquer",
   "qm.send":"Envoyer la demande", "sending":"Envoi…", "qm.sentTitle":"Demande envoyée", "qm.sent":"Merci, nous avons reçu votre demande. Nous répondrons à {e} en un jour ouvrable.", "f.sent":"Merci, votre message a été envoyé. Nous répondons en un jour ouvrable.", "f.fail":"L'envoi a échoué. Vérifiez votre connexion et réessayez, ou écrivez-nous sur WhatsApp ou à {e}.", "priv.title":"Politique de confidentialité", "priv.lead":"Comment nous traitons les renseignements que vous nous envoyez. Le texte officiel est en anglais.", "foot.priv":"Confidentialité",
@@ -112,6 +114,7 @@ fr: {
   legal:"Entreprises seulement. TDZ Collectibles est un distributeur indépendant, non affilié à The Pokémon Company, Nintendo, Creatures, GAME FREAK, Bandai ou Eiichiro Oda/Shueisha/Toei Animation. Les marques appartiennent à leurs propriétaires."
 },
 es: {
+  "ph.title":"Envíos recientes", "ph.lead":"Pedidos y stock reales, nuestros y de nuestro socio Northline Supply. No mostramos los nombres de los clientes.", "ph.c1":"UPC de 30th Celebration y SPC de Prismatic, enviados a Hong Kong", "ph.c2":"100 cajas Unova Heavy Hitters, enviadas a Hong Kong", "ph.c3":"500 sobres de Ascended Heroes, enviados a Corea del Sur", "ph.c4":"Stock nuevo: UPC y ETB de 30th Celebration, y más",
   "st.order":"Disponible bajo pedido", "shipsOrder":"Fecha de envío confirmada en tu cotización", "note.upc":"Una caja Day y una Night en cada set. Se vende solo por sets.", "note.ahpack":"Sobres en inglés sellados de fábrica, sacados de latas Ascended Heroes y enviados sueltos.",
   "qtyLabel":"Cantidad", "inCartShort":"en carrito", "sugg":"Cantidad sugerida: {n}", "useSugg":"Usar",
   "qm.send":"Enviar solicitud", "sending":"Enviando…", "qm.sentTitle":"Solicitud enviada", "qm.sent":"Gracias, recibimos tu solicitud. Responderemos a {e} en un día hábil.", "f.sent":"Gracias, tu mensaje fue enviado. Respondemos en un día hábil.", "f.fail":"No se pudo enviar. Revisa tu conexión e inténtalo de nuevo, o escríbenos por WhatsApp o a {e}.", "priv.title":"Política de privacidad", "priv.lead":"Cómo tratamos la información que nos envías. El texto oficial está en inglés.", "foot.priv":"Privacidad",
@@ -164,6 +167,7 @@ es: {
   legal:"Solo empresas. TDZ Collectibles es un distribuidor independiente, sin afiliación con The Pokémon Company, Nintendo, Creatures, GAME FREAK, Bandai ni Eiichiro Oda/Shueisha/Toei Animation. Las marcas pertenecen a sus dueños."
 },
 de: {
+  "ph.title":"Aktuelle Sendungen", "ph.lead":"Echte Bestellungen und echter Bestand von uns und unserem Partner Northline Supply. Kundennamen zeigen wir nicht.", "ph.c1":"30th Celebration UPCs und Prismatic SPCs, versandt nach Hongkong", "ph.c2":"100 Unova-Heavy-Hitters-Boxen, versandt nach Hongkong", "ph.c3":"500 Ascended-Heroes-Booster, versandt nach Südkorea", "ph.c4":"Neuer Bestand: 30th Celebration UPCs, ETBs und mehr",
   "st.order":"Auf Bestellung verfügbar", "shipsOrder":"Versanddatum steht im Angebot", "note.upc":"Je eine Day- und eine Night-Box pro Set. Verkauf nur als Set.", "note.ahpack":"Werkseitig versiegelte englische Booster, aus Ascended-Heroes-Tins entnommen und lose verschickt.",
   "qtyLabel":"Menge", "inCartShort":"im Korb", "sugg":"Empfohlene Menge: {n}", "useSugg":"Übernehmen",
   "qm.send":"Anfrage senden", "sending":"Wird gesendet…", "qm.sentTitle":"Anfrage gesendet", "qm.sent":"Danke, wir haben Ihre Anfrage erhalten. Wir antworten innerhalb eines Werktags an {e}.", "f.sent":"Danke, Ihre Nachricht wurde gesendet. Wir antworten innerhalb eines Werktags.", "f.fail":"Das Senden ist fehlgeschlagen. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut, oder schreiben Sie uns per WhatsApp oder an {e}.", "priv.title":"Datenschutz", "priv.lead":"Wie wir mit Ihren Angaben umgehen. Maßgeblich ist der englische Text.", "foot.priv":"Datenschutz",
@@ -216,6 +220,7 @@ de: {
   legal:"Nur B2B. TDZ Collectibles ist ein unabhängiger Händler und nicht mit The Pokémon Company, Nintendo, Creatures, GAME FREAK, Bandai oder Eiichiro Oda/Shueisha/Toei Animation verbunden. Alle Marken gehören ihren Inhabern."
 },
 ja: {
+  "ph.title":"最近の発送", "ph.lead":"当社とパートナーのNorthline Supplyの実際のご注文と在庫です。お客様のお名前は掲載していません。", "ph.c1":"30th Celebration UPCとPrismatic SPC、香港へ発送", "ph.c2":"Unova Heavy Hitters 100箱、香港へ発送", "ph.c3":"Ascended Heroes 500パック、韓国へ発送", "ph.c4":"新入荷：30th CelebrationのUPC、ETBなど",
   "st.order":"お取り寄せ可", "shipsOrder":"発送日はお見積もり時にご案内", "note.upc":"1セットにDayとNightを各1箱。セット販売のみです。", "note.ahpack":"工場未開封の英語版パック。Ascended Heroesの缶から取り出し、バラで発送します。",
   "qtyLabel":"数量", "inCartShort":"点", "sugg":"推奨数量：{n}", "useSugg":"適用",
   "qm.send":"見積もりを送信", "sending":"送信中…", "qm.sentTitle":"送信しました", "qm.sent":"見積もり依頼を受け付けました。1営業日以内に {e} へご返信します。", "f.sent":"メッセージを送信しました。1営業日以内にご返信します。", "f.fail":"送信できませんでした。接続を確認して再度お試しいただくか、WhatsApp または {e} までご連絡ください。", "priv.title":"プライバシーポリシー", "priv.lead":"お送りいただいた情報の取り扱いについて。正式な内容は英語版です。", "foot.priv":"プライバシーポリシー",
@@ -268,6 +273,7 @@ ja: {
   legal:"事業者向けのみ。TDZ Collectibles は独立した販売業者であり、株式会社ポケモン、任天堂、クリーチャーズ、ゲームフリーク、バンダイ、尾田栄一郎／集英社／東映アニメーションとは提携していません。各商標はその所有者に帰属します。"
 },
 ko: {
+  "ph.title":"최근 발송 내역", "ph.lead":"저희와 파트너 Northline Supply의 실제 주문과 재고 사진입니다. 고객명은 공개하지 않습니다.", "ph.c1":"30th Celebration UPC와 Prismatic SPC, 홍콩 발송", "ph.c2":"Unova Heavy Hitters 100박스, 홍콩 발송", "ph.c3":"Ascended Heroes 500팩, 한국 발송", "ph.c4":"신규 입고: 30th Celebration UPC, ETB 등",
   "st.order":"주문 가능", "shipsOrder":"발송일은 견적 시 안내", "note.upc":"세트마다 Day 1박스와 Night 1박스가 포함됩니다. 세트로만 판매합니다.", "note.ahpack":"공장 밀봉된 영문판 팩입니다. Ascended Heroes 틴에서 꺼내 낱개 팩으로 발송합니다.",
   "qtyLabel":"수량", "inCartShort":"개 담김", "sugg":"추천 수량: {n}", "useSugg":"적용",
   "qm.send":"견적 요청 보내기", "sending":"보내는 중…", "qm.sentTitle":"요청을 보냈습니다", "qm.sent":"견적 요청을 받았습니다. 영업일 1일 이내에 {e} 로 답변드립니다.", "f.sent":"메시지를 보냈습니다. 영업일 1일 이내에 답변드립니다.", "f.fail":"전송하지 못했습니다. 연결을 확인하고 다시 시도하거나 WhatsApp 또는 {e} 로 연락해 주세요.", "priv.title":"개인정보 처리방침", "priv.lead":"보내주신 정보를 처리하는 방법입니다. 공식 내용은 영어본입니다.", "foot.priv":"개인정보 처리방침",
@@ -320,6 +326,7 @@ ko: {
   legal:"사업자 전용. TDZ Collectibles 는 독립 유통업체이며 The Pokémon Company, Nintendo, Creatures, GAME FREAK, Bandai, Eiichiro Oda/Shueisha/Toei Animation 과 제휴 관계가 없습니다. 모든 상표는 각 소유자에게 있습니다."
 },
 "zh-Hans": {
+  "ph.title":"近期发货", "ph.lead":"我们与合作伙伴 Northline Supply 的真实订单和库存照片，不公开客户名称。", "ph.c1":"30th Celebration UPC 与 Prismatic SPC，发往香港", "ph.c2":"100 盒 Unova Heavy Hitters，发往香港", "ph.c3":"500 包 Ascended Heroes，发往韩国", "ph.c4":"新到库存：30th Celebration UPC、ETB 等",
   "st.order":"可订货", "shipsOrder":"发货日期以报价单为准", "note.upc":"每套含 Day 和 Night 各一盒，仅成套出售。", "note.ahpack":"原厂密封英文版卡包，从 Ascended Heroes 铁盒中取出后散包发货。",
   "qtyLabel":"数量", "inCartShort":"件", "sugg":"建议数量：{n}", "useSugg":"采用",
   "qm.send":"发送报价申请", "sending":"发送中…", "qm.sentTitle":"已发送", "qm.sent":"已收到您的报价申请，我们会在一个工作日内回复至 {e}。", "f.sent":"您的留言已发送，我们会在一个工作日内回复。", "f.fail":"发送失败。请检查网络后重试，或通过 WhatsApp 或 {e} 联系我们。", "priv.title":"隐私政策", "priv.lead":"我们如何处理您提供的信息。以英文版本为准。", "foot.priv":"隐私政策",
@@ -372,6 +379,7 @@ ko: {
   legal:"仅限企业客户。TDZ Collectibles 为独立经销商，与 The Pokémon Company、任天堂、Creatures、GAME FREAK、万代及尾田荣一郎/集英社/东映动画无任何关联。所有商标归其各自所有者所有。"
 },
 "zh-Hant": {
+  "ph.title":"近期出貨", "ph.lead":"我們與合作夥伴 Northline Supply 的真實訂單與庫存照片，不公開客戶名稱。", "ph.c1":"30th Celebration UPC 與 Prismatic SPC，寄往香港", "ph.c2":"100 盒 Unova Heavy Hitters，寄往香港", "ph.c3":"500 包 Ascended Heroes，寄往韓國", "ph.c4":"新到庫存：30th Celebration UPC、ETB 等",
   "st.order":"可訂貨", "shipsOrder":"出貨日期以報價單為準", "note.upc":"每套含 Day 與 Night 各一盒，僅成套販售。", "note.ahpack":"原廠密封英文版卡包，自 Ascended Heroes 鐵盒取出後散包出貨。",
   "qtyLabel":"數量", "inCartShort":"件", "sugg":"建議數量：{n}", "useSugg":"套用",
   "qm.send":"送出報價申請", "sending":"傳送中…", "qm.sentTitle":"已送出", "qm.sent":"已收到您的報價申請，我們會在一個工作天內回覆至 {e}。", "f.sent":"您的留言已送出，我們會在一個工作天內回覆。", "f.fail":"傳送失敗。請檢查網路後重試，或透過 WhatsApp 或 {e} 與我們聯絡。", "priv.title":"隱私權政策", "priv.lead":"我們如何處理您提供的資訊。以英文版本為準。", "foot.priv":"隱私權政策",
