@@ -440,6 +440,8 @@ for (const [k, v] of Object.entries({
   "ct.kkT": ["KakaoTalk", "KakaoTalk", "KakaoTalk", "KakaoTalk", "カカオトーク", "카카오톡", "KakaoTalk", "KakaoTalk"],
   "ct.kk": ["Copy ID", "Copier l'ID", "Copiar ID", "ID kopieren", "IDをコピー", "ID 복사", "复制 ID", "複製 ID"],
   "ct.kkOk": ["{id} copied. Add us in KakaoTalk by ID.", "{id} copié. Ajoutez-nous par ID dans KakaoTalk.", "{id} copiado. Agréganos por ID en KakaoTalk.", "{id} kopiert. Fügen Sie uns in KakaoTalk per ID hinzu.", "{id} をコピーしました。カカオトークのID検索で追加してください。", "{id} 복사됨. 카카오톡에서 ID로 친구 추가해 주세요.", "已复制 {id}，请在 KakaoTalk 中通过 ID 添加我们。", "已複製 {id}，請在 KakaoTalk 以 ID 加我們為好友。"],
+  "foot.faq": ["Common questions", "Questions fréquentes (en anglais)", "Preguntas frecuentes (en inglés)", "Häufige Fragen (auf Englisch)", "よくある質問（英語）", "자주 묻는 질문", "常见问题", "常見問題"],
+  "faq.see": ["See common questions about orders, payment and import tax", "Voir les questions fréquentes sur les commandes, le paiement et les taxes (en anglais)", "Ver preguntas frecuentes sobre pedidos, pagos e impuestos (en inglés)", "Häufige Fragen zu Bestellung, Zahlung und Einfuhrsteuern (auf Englisch)", "注文・お支払い・輸入税についてのよくある質問（英語）", "주문, 결제, 관세에 관해 자주 묻는 질문 보기", "查看有关订购、付款和进口税的常见问题", "查看有關訂購、付款及進口稅的常見問題"],
   "skip": ["Skip to content", "Aller au contenu", "Saltar al contenido", "Zum Inhalt springen", "本文へスキップ", "본문으로 건너뛰기", "跳到正文", "跳至主要內容"],
   "remove": ["Remove", "Retirer", "Quitar", "Entfernen", "削除", "삭제", "移除", "移除"],
   "askMsg": ["Please let me know when {n} is back in stock.", "Merci de me prévenir quand {n} sera de nouveau en stock.", "Avísenme cuando {n} vuelva a estar en stock.", "Bitte geben Sie mir Bescheid, wenn {n} wieder verfügbar ist.", "{n} が再入荷したらご連絡ください。", "{n} 재입고 시 알려주세요.", "{n} 补货后请通知我。", "{n} 補貨後請通知我。"],

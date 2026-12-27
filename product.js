@@ -1,4 +1,4 @@
-/* Product pages (p/, ko/, zh-hant/, zh-hans/). Stock status, notes and the cart are read live from
+/* Product pages (p/, ko/, zh-hant/, zh-hans/) and the questions pages, which only use the header part. Stock status, notes and the cart are read live from
    stock.js, so changing a status there updates these pages too. */
 {
 const L = window.PAGE_LANG || 'en', I = window.I18N, S = window.SITE, p = window.STOCK[window.PRODUCT_ID], id = window.PRODUCT_ID;
@@ -7,6 +7,8 @@ const esc = v => String(v ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;
 const $ = i => document.getElementById(i), KEY = 'tdz-cart-v2', MAX = 9999;
 let cart = {};
 try { cart = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (_) {}
+$('cartCount').textContent = Object.keys(cart).length;
+if (p) {
 const shelf = p.status === 'in' || p.status === 'low', can = shelf || p.status === 'order' || p.status === 'pre';
 const home = L === 'en' ? '/' : `/${L.toLowerCase()}.html`;
 const when = p.status === 'order' ? t('shipsOrder') : shelf ? t('ships') : '';
@@ -30,6 +32,7 @@ const set = n => {
 $('buy').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; set(b.dataset.add ? p.moq || 1 : (cart[id] || 0) + +b.dataset.d); });
 $('buy').addEventListener('change', e => { if (e.target.matches('.qty-in')) set(Math.max(0, parseInt(e.target.value, 10) || 0)); });
 draw();
+}
 /* header: language list goes to this product in that language, or to that language's home page */
 const show = (b, m, v) => { $(m).hidden = !v; $(b).setAttribute('aria-expanded', v); };
 $('langCode').textContent = L.startsWith('zh') ? (L === 'zh-Hans' ? '简' : '繁') : L.toUpperCase();
