@@ -29,6 +29,7 @@ window.SETS = [   // order = most in demand first; the stock list follows this o
   { set:"Ascended Heroes",          game:"Pokémon",   img:"img/ah-etb.webp" },
   { set:"One Piece",                game:"One Piece", img:"img/op-heroines-gift.webp" },
   { set:"Prismatic Evolutions",     game:"Pokémon",   img:"img/pe-etb.webp" },
+  { set:"Destined Rivals",          game:"Pokémon",   img:"img/dri-etb.webp" },
   { set:"Black Bolt & White Flare", game:"Pokémon",   img:"img/bbwf-heavy-hitters.webp" },
   { set:"Delta Reign",              game:"Pokémon",   img:"img/dr-etb.webp" }
 ];
@@ -91,7 +92,8 @@ window.STOCK = [
   { game:"One Piece", set:"One Piece", format:"Gift Collection", name:"Heroines Gift Collection", status:"in", qty:96, moq:6, release:"2026-11-20", price:null, img:"img/op-heroines-gift.webp" },
 
   // New lines go at the end of this list: buyers' saved carts remember products by their position
-  { game:"Pokémon", set:"Ascended Heroes", format:"Booster Packs", name:"Ascended Heroes Booster Packs (loose, sealed)", status:"order", qty:1000, moq:100, unit:"packs", feature:"ah-packs", title:"Ascended Heroes booster packs", noteKey:"note.ahpack", release:"2026-01-30", price:null, img:"img/ah-pack.webp?v=2" }
+  { game:"Pokémon", set:"Ascended Heroes", format:"Booster Packs", name:"Ascended Heroes Booster Packs (loose, sealed)", status:"order", qty:1000, moq:100, unit:"packs", feature:"ah-packs", title:"Ascended Heroes booster packs", noteKey:"note.ahpack", release:"2026-01-30", price:null, img:"img/ah-pack.webp?v=2" },
+  { game:"Pokémon", set:"Destined Rivals", format:"Elite Trainer Box", name:"Destined Rivals Elite Trainer Box", status:"order", qty:0, moq:10, release:"2025-05-30", price:null, img:"img/dri-etb.webp" }
 ];
 
 /* Shipping table on the site: one row per region we ship to.

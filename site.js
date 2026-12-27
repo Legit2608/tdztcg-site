@@ -41,7 +41,7 @@ const timing = p => p.status === 'pre' ? t('afterRelease', {d: fmtDate(p.release
 const noteFor = p => p.noteKey ? t(p.noteKey) : lang === 'en' ? p.note || '' : '';
 const MAX = 9999;
 /* product shots that aren't wide banners (Delta Reign, One Piece) are shown whole instead of cropped */
-const fit = src => /\/(dr-|op-|30th-mew)/.test(src) ? ' contain' : '';
+const fit = src => /\/(dr-|dri-|op-|30th-mew)/.test(src) ? ' contain' : '';
 
 /* ---------- cart state (saved in this browser) ---------- */
 let cart = {};
@@ -102,7 +102,7 @@ const renderTop = () => {
     const ready = STOCK.filter(p => p.set === s.set && onShelf(p)).length;
     return `<button class="set" type="button" data-set="${esc(s.set)}">
       <span class="set-img${fit(s.img)}"><img src="${esc(s.img)}" alt="" width="578" height="325" decoding="async"></span>
-      <span class="set-txt"><b>${esc(s.set)}</b><small>${esc(t(ready === 1 ? 'sets.one' : 'sets.many', {n: ready}))}</small><span class="shop">${esc(t('shopNow'))}</span></span></button>`;
+      <span class="set-txt"><b>${esc(s.set)}</b><small>${esc(ready ? t(ready === 1 ? 'sets.one' : 'sets.many', {n: ready}) : t(STOCK.some(p => p.set === s.set && canBuy(p)) ? 'st.order' : 'st.out'))}</small><span class="shop">${esc(t('shopNow'))}</span></span></button>`;
   }).join('');
 
   /* the two products marked "feature" in stock.js; the page can be opened straight at them, e.g. #upc */
